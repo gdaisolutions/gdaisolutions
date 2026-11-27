@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 
 const ChatButton = ({ setIsOpen, hasUnread }) => {
   const [hovered, setHovered] = useState(false);
@@ -118,7 +118,7 @@ const ChatButton = ({ setIsOpen, hasUnread }) => {
           }}
           aria-label="Open chat"
         >
-          {/* Icon — swap to 💬 on hover */}
+          {/* Icon */}
           <span style={{ transition: "opacity 0.2s, transform 0.2s", transform: hovered ? "rotate(-8deg) scale(1.1)" : "rotate(0) scale(1)" }}>
             {hovered ? "💬" : "🤖"}
           </span>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "../assets/logo.jpeg";
 
@@ -63,10 +63,10 @@ export default function Loader({ onComplete }) {
           className="fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden px-4"
           style={{
             background:
-              "radial-gradient(ellipse 80% 60% at 50% 45%, #0d0a2c 0%, #07051a 40%, #050816 100%)",
+              "radial-gradient(ellipse 80% 60% at 50% 45%, #FFFFFF 0%, #F8FAFC 50%, #EEF2FF 100%)",
           }}
         >
-          {/* ── Ambient layers ── */}
+          {/* â”€â”€ Ambient layers â”€â”€ */}
           <motion.div
             className="absolute pointer-events-none"
             style={{
@@ -110,7 +110,7 @@ export default function Loader({ onComplete }) {
             }}
           />
 
-          {/* ── Floating particles ── */}
+          {/* â”€â”€ Floating particles â”€â”€ */}
           {PARTICLES.map((p) => (
             <motion.div
               key={p.id}
@@ -137,9 +137,9 @@ export default function Loader({ onComplete }) {
             />
           ))}
 
-          {/* ── Center content ── */}
+          {/* â”€â”€ Center content â”€â”€ */}
           <div className="relative flex flex-col items-center gap-8 sm:gap-10 w-full max-w-md">
-            {/* Logo container — clean glass card so the logo always sits neatly */}
+            {/* Logo container â€” clean glass card so the logo always sits neatly */}
             <motion.div
               initial={{ opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -173,7 +173,7 @@ export default function Loader({ onComplete }) {
                 transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
               />
 
-              {/* Glass card holding the logo — keeps it neat regardless of source bg */}
+              {/* Glass card holding the logo â€” keeps it neat regardless of source bg */}
               <div
                 className="relative z-10 flex items-center justify-center rounded-full overflow-hidden"
                 style={{
@@ -181,9 +181,9 @@ export default function Loader({ onComplete }) {
                   height: "82%",
                   background:
                     "linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.02) 100%)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  border: "1px solid #E2E8F0",
                   boxShadow:
-                    "0 8px 32px rgba(0,0,0,0.35), inset 0 1px 1px rgba(255,255,255,0.06)",
+                    "0 8px 32px rgba(79,70,229,0.12), inset 0 1px 1px rgba(255,255,255,0.06)",
                   backdropFilter: "blur(6px)",
                 }}
               >
@@ -211,7 +211,7 @@ export default function Loader({ onComplete }) {
             >
               <p
                 style={{
-                  color: "rgba(210,210,240,0.55)",
+                  color: "#475569",
                   fontFamily: "'Inter', 'SF Pro Display', system-ui, sans-serif",
                   fontSize: "clamp(9px, 2.4vw, 11px)",
                   letterSpacing: "0.22em",
@@ -228,7 +228,7 @@ export default function Loader({ onComplete }) {
                 className="relative w-full rounded-full overflow-hidden"
                 style={{
                   height: "3px",
-                  background: "rgba(255,255,255,0.07)",
+                  background: "rgba(99,102,241,0.12)",
                   maxWidth: "320px",
                 }}
               >
@@ -264,3 +264,5 @@ export default function Loader({ onComplete }) {
     </AnimatePresence>
   );
 }
+
+

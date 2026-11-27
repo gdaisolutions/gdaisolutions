@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ArrowLeft, CheckCircle2, Sparkles } from "lucide-react";
 
@@ -7,11 +7,11 @@ const fadeUp = {
   show: (i = 0) => ({ opacity: 1, y: 0, transition: { delay: i * 0.07, duration: 0.55, ease: [0.22, 1, 0.36, 1] } }),
 };
 
-const FONT_BODY = "'Times New Roman', Times, serif";
-const FONT_DISPLAY = "'Times New Roman', Times, serif";
+const FONT_BODY = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
+const FONT_DISPLAY = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
 
-/* ── Tiny ambient orbs ── */
-function Orbs({ color = "#6366F1" }) {
+/* â”€â”€ Tiny ambient orbs â”€â”€ */
+function Orbs({ color = "#4F46E5" }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       <div
@@ -26,7 +26,7 @@ function Orbs({ color = "#6366F1" }) {
   );
 }
 
-/* ── Feature card (image-led) ── */
+/* â”€â”€ Feature card (image-led) â”€â”€ */
 function FeatureCard({ feature, color, index }) {
   const FeatIcon = feature.icon;
   return (
@@ -40,8 +40,8 @@ function FeatureCard({ feature, color, index }) {
       transition={{ type: "spring", stiffness: 350, damping: 26 }}
       className="group feat-card relative flex flex-col rounded-2xl overflow-hidden"
       style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.07)",
+        background: "#F8FAFC",
+        border: "1px solid #E2E8F0",
         backdropFilter: "blur(12px)",
       }}
     >
@@ -86,9 +86,9 @@ function FeatureCard({ feature, color, index }) {
         <h3
           className="font-semibold text-base mb-0.5"
           style={{
-            color: "#E2E8F0",
+            color: "#334155",
             fontFamily: FONT_DISPLAY,
-            fontStyle: "italic",
+            fontStyle: "normal",
             fontWeight: 700,
             lineHeight: 1.2,
           }}
@@ -100,7 +100,7 @@ function FeatureCard({ feature, color, index }) {
           style={{
             color: "#64748B",
             fontFamily: FONT_BODY,
-            fontStyle: "italic",
+            fontStyle: "normal",
             fontWeight: 400,
           }}
         >
@@ -111,7 +111,7 @@ function FeatureCard({ feature, color, index }) {
   );
 }
 
-/* ── Industry pill ── */
+/* â”€â”€ Industry pill â”€â”€ */
 function IndustryPill({ name, index, color }) {
   return (
     <motion.div
@@ -125,9 +125,9 @@ function IndustryPill({ name, index, color }) {
       style={{
         background: `${color}0d`,
         border: `1px solid ${color}22`,
-        color: "#94A3B8",
+        color: "#64748B",
         fontFamily: FONT_BODY,
-        fontStyle: "italic",
+        fontStyle: "normal",
       }}
     >
       <CheckCircle2 size={13} style={{ color }} />
@@ -143,9 +143,9 @@ export default function ServicePageLayout({ service }) {
     <div
       className="min-h-screen relative"
       style={{
-        background: "linear-gradient(160deg, #050816 0%, #080b1a 40%, #060912 100%)",
+        background: "#F8FAFC",
         fontFamily: FONT_BODY,
-        fontStyle: "italic",
+        fontStyle: "normal",
       }}
     >
       <style>{`
@@ -161,7 +161,7 @@ export default function ServicePageLayout({ service }) {
 
       <Orbs color={service.color} />
 
-      {/* ── HERO ── */}
+      {/* â”€â”€ HERO â”€â”€ */}
       <section className="relative pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-20 md:pb-24 px-4 sm:px-5 text-center">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -173,10 +173,10 @@ export default function ServicePageLayout({ service }) {
             to="/services"
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest no-underline mb-6 sm:mb-8"
             style={{
-              color: "#475569",
+              color: "#64748B",
               textDecoration: "none",
               fontFamily: FONT_BODY,
-              fontStyle: "italic",
+              fontStyle: "normal",
               fontWeight: 400,
             }}
           >
@@ -196,7 +196,7 @@ export default function ServicePageLayout({ service }) {
             border: `1px solid ${service.color}25`,
             color: service.color,
             fontFamily: FONT_BODY,
-            fontStyle: "italic",
+            fontStyle: "normal",
             fontWeight: 400,
           }}
         >
@@ -212,11 +212,11 @@ export default function ServicePageLayout({ service }) {
           style={{
             fontSize: "clamp(2rem, 5vw, 3.5rem)",
             lineHeight: 1.1,
-            color: "#F1F5F9",
+            color: "#1E293B",
             maxWidth: 680,
             fontFamily: FONT_DISPLAY,
             fontWeight: 700,
-            fontStyle: "italic",
+            fontStyle: "normal",
             letterSpacing: "-0.02em",
             background: "linear-gradient(135deg, #F1F5F9 0%, #94A3B8 100%)",
             WebkitBackgroundClip: "text",
@@ -231,12 +231,12 @@ export default function ServicePageLayout({ service }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.24, duration: 0.55 }}
           className="text-base leading-relaxed mx-auto mb-8 sm:mb-10"
-          style={{ color: "#64748B", maxWidth: 520, fontFamily: FONT_BODY, fontStyle: "italic", fontWeight: 400 }}
+          style={{ color: "#64748B", maxWidth: 520, fontFamily: FONT_BODY, fontStyle: "normal", fontWeight: 400 }}
         >
           {service.description}
         </motion.p>
 
-        {/* ── Hero image banner ── */}
+        {/* â”€â”€ Hero image banner â”€â”€ */}
         {service.image && (
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -246,7 +246,7 @@ export default function ServicePageLayout({ service }) {
             style={{
               maxWidth: 880,
               border: `1px solid ${service.color}30`,
-              boxShadow: `0 20px 70px ${service.color}22, 0 0 0 1px rgba(255,255,255,0.04) inset`,
+              boxShadow: `0 20px 70px ${service.color}22, 0 0 0 1px rgba(99,102,241,0.06) inset`,
             }}
           >
             <div className="svc-hero-img-wrap relative w-full">
@@ -260,7 +260,7 @@ export default function ServicePageLayout({ service }) {
               <div
                 className="absolute inset-0"
                 style={{
-                  background: `linear-gradient(180deg, rgba(5,8,22,0.05) 0%, rgba(5,8,22,0.15) 55%, rgba(5,8,22,0.75) 100%), linear-gradient(135deg, ${service.color}22 0%, transparent 55%)`,
+                  background: `linear-gradient(180deg, transparent 0%, transparent 55%, rgba(15,23,42,0.1) 100%), linear-gradient(135deg, ${service.color}22 0%, transparent 55%)`,
                 }}
               />
               {/* Bottom-left floating icon badge */}
@@ -291,7 +291,7 @@ export default function ServicePageLayout({ service }) {
             border: "1px solid rgba(52,211,153,0.2)",
             color: "#34D399",
             fontFamily: FONT_BODY,
-            fontStyle: "italic",
+            fontStyle: "normal",
             fontWeight: 400,
           }}
         >
@@ -327,9 +327,9 @@ export default function ServicePageLayout({ service }) {
               whileTap={{ scale: 0.97 }}
               className="flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold border-none cursor-pointer"
               style={{
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                color: "#94A3B8",
+                background: "#FFFFFF",
+                border: "1px solid #E2E8F0",
+                color: "#64748B",
               }}
             >
               View All Services
@@ -339,7 +339,7 @@ export default function ServicePageLayout({ service }) {
         </motion.div>
       </section>
 
-      {/* ── CAPABILITIES ── */}
+      {/* â”€â”€ CAPABILITIES â”€â”€ */}
       <section className="relative max-w-6xl mx-auto px-5 pb-24">
         <motion.div
           variants={fadeUp}
@@ -350,7 +350,7 @@ export default function ServicePageLayout({ service }) {
         >
           <p
             className="text-xs font-semibold uppercase tracking-widest mb-3"
-            style={{ color: service.color, fontFamily: FONT_BODY, fontStyle: "italic", fontWeight: 400 }}
+            style={{ color: service.color, fontFamily: FONT_BODY, fontStyle: "normal", fontWeight: 400 }}
           >
             Capabilities
           </p>
@@ -358,10 +358,10 @@ export default function ServicePageLayout({ service }) {
             className="font-bold tracking-tight"
             style={{
               fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-              color: "#F1F5F9",
+              color: "#1E293B",
               fontFamily: FONT_DISPLAY,
               fontWeight: 700,
-              fontStyle: "italic",
+              fontStyle: "normal",
               lineHeight: 1.2,
               letterSpacing: "-0.01em",
             }}
@@ -377,7 +377,7 @@ export default function ServicePageLayout({ service }) {
         </div>
       </section>
 
-      {/* ── INDUSTRIES ── */}
+      {/* â”€â”€ INDUSTRIES â”€â”€ */}
       {service.industries && (
         <section className="relative max-w-5xl mx-auto px-5 pb-24 text-center">
           <motion.div
@@ -389,7 +389,7 @@ export default function ServicePageLayout({ service }) {
           >
             <p
               className="text-xs font-semibold uppercase tracking-widest mb-3"
-              style={{ color: service.color, fontFamily: FONT_BODY, fontStyle: "italic", fontWeight: 400 }}
+              style={{ color: service.color, fontFamily: FONT_BODY, fontStyle: "normal", fontWeight: 400 }}
             >
               Industries Served
             </p>
@@ -397,10 +397,10 @@ export default function ServicePageLayout({ service }) {
               className="font-bold tracking-tight"
               style={{
                 fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-                color: "#F1F5F9",
+                color: "#1E293B",
                 fontFamily: FONT_DISPLAY,
                 fontWeight: 700,
-                fontStyle: "italic",
+                fontStyle: "normal",
                 lineHeight: 1.2,
                 letterSpacing: "-0.01em",
               }}
@@ -417,7 +417,7 @@ export default function ServicePageLayout({ service }) {
         </section>
       )}
 
-      {/* ── BOTTOM CTA BANNER ── */}
+      {/* â”€â”€ BOTTOM CTA BANNER â”€â”€ */}
       <section className="relative max-w-5xl mx-auto px-5 pb-32">
         <motion.div
           variants={fadeUp}
@@ -426,7 +426,7 @@ export default function ServicePageLayout({ service }) {
           viewport={{ once: true }}
           className="relative rounded-3xl p-10 md:p-14 text-center overflow-hidden"
           style={{
-            background: `linear-gradient(135deg, ${service.color}12 0%, rgba(139,92,246,0.1) 100%)`,
+            background: `linear-gradient(135deg, ${service.color}12 0%, rgba(2,132,199,0.1) 100%)`,
             border: `1px solid ${service.color}20`,
           }}
         >
@@ -440,7 +440,7 @@ export default function ServicePageLayout({ service }) {
           />
           <p
             className="text-xs font-semibold uppercase tracking-widest mb-4"
-            style={{ color: service.color, fontFamily: FONT_BODY, fontStyle: "italic", fontWeight: 400 }}
+            style={{ color: service.color, fontFamily: FONT_BODY, fontStyle: "normal", fontWeight: 400 }}
           >
             Ready to start?
           </p>
@@ -448,10 +448,10 @@ export default function ServicePageLayout({ service }) {
             className="font-bold tracking-tight mb-4"
             style={{
               fontSize: "clamp(1.6rem, 3.5vw, 2.4rem)",
-              color: "#F1F5F9",
+              color: "#1E293B",
               fontFamily: FONT_DISPLAY,
               fontWeight: 700,
-              fontStyle: "italic",
+              fontStyle: "normal",
               lineHeight: 1.2,
               letterSpacing: "-0.01em",
             }}
@@ -461,7 +461,7 @@ export default function ServicePageLayout({ service }) {
           </h2>
           <p
             className="text-sm leading-relaxed mb-8 mx-auto"
-            style={{ color: "#64748B", maxWidth: 440, fontFamily: FONT_BODY, fontStyle: "italic", fontWeight: 400 }}
+            style={{ color: "#64748B", maxWidth: 440, fontFamily: FONT_BODY, fontStyle: "normal", fontWeight: 400 }}
           >
             Talk to our team about your goals. We'll design the right solution and get you moving fast.
           </p>
@@ -486,3 +486,8 @@ export default function ServicePageLayout({ service }) {
     </div>
   );
 }
+
+
+
+
+

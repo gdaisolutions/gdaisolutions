@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+﻿import { useState, useEffect, useRef, useCallback } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, useSpring } from "framer-motion";
 import {
@@ -15,7 +15,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 import { SERVICES } from "../../data/servicesData";
-import logo from "../../assets/logo.jpeg";
+import logo from "../../assets/logo-white.png";
 
 const NAV_ITEMS = [
   { name: "Home", Icon: Home, path: "/" },
@@ -32,10 +32,10 @@ const SPRING_BOUNCY = { type: "spring", stiffness: 380, damping: 24 };
 const SPRING_BUBBLE = { type: "spring", stiffness: 500, damping: 28 };
 const SPRING_SMOOTH = { type: "spring", stiffness: 300, damping: 32 };
 
-// Global font style
-const TNR_ITALIC = "'Times New Roman', Times, serif";
-const TNR_BOLD_ITALIC = { fontFamily: "'Times New Roman', Times, serif", fontStyle: "italic", fontWeight: "bold" };
-const TNR_REGULAR_ITALIC = { fontFamily: "'Times New Roman', Times, serif", fontStyle: "italic" };
+// Global typography matching reference site (Figtree / Inter clean sans-serif)
+const TNR_ITALIC = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
+const TNR_BOLD_ITALIC = { fontFamily: "'Figtree', 'Inter', system-ui, sans-serif", fontWeight: 700, fontStyle: "normal" };
+const TNR_REGULAR_ITALIC = { fontFamily: "'Figtree', 'Inter', system-ui, sans-serif", fontWeight: 500, fontStyle: "normal" };
 
 function useWindowWidth() {
   const [width, setWidth] = useState(() => (typeof window !== "undefined" ? window.innerWidth : 1200));
@@ -77,7 +77,7 @@ function Logo({ compact = false }) {
         <motion.div
           className="absolute -inset-1 rounded-[22px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
           style={{
-            background: "linear-gradient(135deg, #4338ca 0%, #7c3aed 50%, #a78bfa 100%)",
+            background: "linear-gradient(135deg, #c7d2fe 0%, #a5b4fc 50%, #818cf8 100%)",
             filter: "blur(8px)",
           }}
         />
@@ -85,8 +85,8 @@ function Logo({ compact = false }) {
         <div
           className="relative w-full h-full rounded-[14px] sm:rounded-[18px] overflow-hidden"
           style={{
-            background: "linear-gradient(145deg, #1e1b4b 0%, #312e81 40%, #4338ca 100%)",
-            boxShadow: "0 6px 32px rgba(67, 56, 202, 0.4), 0 0 0 1.5px rgba(255,255,255,0.1) inset, 0 0 0 1px rgba(67, 56, 202, 0.3)",
+            background: "#FFFFFF",
+            boxShadow: "0 3px 14px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(99, 102, 241, 0.16)",
           }}
         >
           <img
@@ -94,19 +94,11 @@ function Logo({ compact = false }) {
             alt="GD AI Solutions"
             className="absolute inset-0 w-full h-full object-cover"
           />
-          {/* Top-left highlight */}
+          {/* Subtle highlight */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
-              background: "linear-gradient(145deg, rgba(255,255,255,0.2) 0%, transparent 40%, rgba(0,0,0,0.1) 100%)",
-              boxShadow: "0 0 0 1px rgba(255,255,255,0.08) inset",
-            }}
-          />
-          {/* Bottom accent line */}
-          <div
-            className="absolute bottom-0 left-0 right-0 h-[2px] pointer-events-none"
-            style={{
-              background: "linear-gradient(90deg, transparent, rgba(167,139,250,0.6), transparent)",
+              boxShadow: "0 0 0 1px rgba(255,255,255,0.8) inset",
             }}
           />
         </div>
@@ -157,7 +149,7 @@ function Logo({ compact = false }) {
               ...TNR_REGULAR_ITALIC,
               fontSize: "10px",
               fontWeight: 600,
-              color: "#94a3b8",
+              color: "#64748B",
               letterSpacing: "0.12em",
               textTransform: "uppercase",
             }}
@@ -240,13 +232,13 @@ function ServicesDropdown({ onClose }) {
           <div
             className="w-6 h-6 rounded-lg flex items-center justify-center"
             style={{
-              background: "linear-gradient(135deg, rgba(67,56,202,0.1), rgba(124,58,237,0.1))",
+              background: "linear-gradient(135deg, rgba(67,56,202,0.1), rgba(67,56,202,0.1))",
               border: "1px solid rgba(67,56,202,0.12)",
             }}
           >
-            <Layers size={12} style={{ color: "#4338ca" }} />
+            <Layers size={12} style={{ color: "#4338CA" }} />
           </div>
-          <p style={{ ...TNR_BOLD_ITALIC, fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#64748b", margin: 0 }}>
+          <p style={{ ...TNR_BOLD_ITALIC, fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase", color: "#64748B", margin: 0 }}>
             What We Offer
           </p>
         </div>
@@ -294,10 +286,10 @@ function ServicesDropdown({ onClose }) {
                         {svc.title}
                       </p>
                       <motion.div whileHover={{ scale: 1.2, rotate: 45 }} transition={SPRING_SNAPPY}>
-                        <ArrowUpRight size={12} style={{ color: "#cbd5e1", flexShrink: 0 }} className="group-hover:text-[#4338ca] transition-colors duration-200" />
+                        <ArrowUpRight size={12} style={{ color: "#334155", flexShrink: 0 }} className="group-hover:text-[#4338ca] transition-colors duration-200" />
                       </motion.div>
                     </div>
-                    <p style={{ ...TNR_REGULAR_ITALIC, fontSize: "11px", lineHeight: 1.5, marginTop: 6, color: "#94a3b8" }}>
+                    <p style={{ ...TNR_REGULAR_ITALIC, fontSize: "11px", lineHeight: 1.5, marginTop: 6, color: "#64748B" }}>
                       {svc.shortDesc}
                     </p>
                   </div>
@@ -526,7 +518,7 @@ function DesktopNavbar() {
 /**
  * MobileHeader
  * Single, compact, fully responsive mobile navbar.
- * Bottom dock removed completely as requested — only the
+ * Bottom dock removed completely as requested â€” only the
  * top header + expandable dropdown drawer remains.
  */
 function MobileHeader() {
@@ -552,7 +544,7 @@ function MobileHeader() {
     setServicesExpanded(false);
   };
 
-  // Toggle just the services accordion — does NOT touch drawerOpen,
+  // Toggle just the services accordion â€” does NOT touch drawerOpen,
   // so clicking "Services" never collapses the rest of the menu.
   const toggleServices = () => {
     setServicesExpanded((prev) => !prev);
@@ -600,7 +592,7 @@ function MobileHeader() {
             style={{
               background: "rgba(67,56,202,0.06)",
               border: "1px solid rgba(67,56,202,0.12)",
-              color: "#4338ca",
+              color: "#4338CA",
             }}
           >
             <AnimatePresence mode="wait" initial={false}>
@@ -640,7 +632,7 @@ function MobileHeader() {
                 const NavIcon = navItem.Icon;
                 const isActive = activeName === navItem.name;
 
-                // When Services is expanded, hide every other nav item —
+                // When Services is expanded, hide every other nav item â€”
                 // only the Services section stays visible in the drawer.
                 if (servicesExpanded && !navItem.hasDropdown) {
                   return null;
@@ -659,7 +651,7 @@ function MobileHeader() {
                         style={{
                           background: servicesExpanded ? "rgba(67,56,202,0.06)" : "transparent",
                           border: servicesExpanded ? "1px solid rgba(67,56,202,0.1)" : "1px solid transparent",
-                          color: servicesExpanded ? "#4338ca" : "#64748b",
+                          color: servicesExpanded ? "#4338CA" : "#64748b",
                           ...TNR_BOLD_ITALIC,
                           fontSize: 13,
                           transition: "background 0.3s, border-color 0.3s, color 0.3s",
@@ -695,7 +687,7 @@ function MobileHeader() {
                                       <motion.div
                                         className="flex items-center gap-2.5 px-3 py-2 rounded-xl cursor-pointer"
                                         style={{
-                                          color: "#94A3B8",
+                                          color: "#64748B",
                                           ...TNR_REGULAR_ITALIC,
                                           fontSize: 12,
                                           fontWeight: 500,
@@ -715,7 +707,7 @@ function MobileHeader() {
                                         </div>
                                         <div className="min-w-0">
                                           <div style={{ ...TNR_BOLD_ITALIC, fontSize: 12, color: "#334155" }}>{svc.title}</div>
-                                          <div style={{ ...TNR_REGULAR_ITALIC, fontSize: 9.5, color: "#94A3B8", marginTop: 2, lineHeight: 1.4 }}>{svc.shortDesc}</div>
+                                          <div style={{ ...TNR_REGULAR_ITALIC, fontSize: 9.5, color: "#64748B", marginTop: 2, lineHeight: 1.4 }}>{svc.shortDesc}</div>
                                         </div>
                                       </motion.div>
                                     </Link>
@@ -744,7 +736,7 @@ function MobileHeader() {
                         style={{
                           background: routeActive ? "rgba(67,56,202,0.06)" : "transparent",
                           border: routeActive ? "1px solid rgba(67,56,202,0.1)" : "1px solid transparent",
-                          color: routeActive ? "#4338ca" : "#64748b",
+                          color: routeActive ? "#4338CA" : "#64748b",
                           ...TNR_BOLD_ITALIC,
                           fontSize: 13,
                           transition: "background 0.3s, border-color 0.3s, color 0.3s",
@@ -780,3 +772,6 @@ export default function Navbar() {
 
   return isDesktop ? <DesktopNavbar /> : <MobileHeader />;
 }
+
+
+

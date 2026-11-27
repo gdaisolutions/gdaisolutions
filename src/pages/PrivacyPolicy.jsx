@@ -1,8 +1,8 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Shield, Eye, Lock, Database, Bell, Mail, Globe, UserCheck, Trash2 } from "lucide-react";
 
-const EMAIL = "contact.gdaisolutions@gmail.com";
+const EMAIL = "contact@gdaisolutions.com";
 const LAST_UPDATED = "June 29, 2026";
 const COMPANY = "GD AI Solutions";
 
@@ -13,7 +13,7 @@ const SECTIONS = [
     id: "information-we-collect",
     icon: Database,
     title: "Information We Collect",
-    color: "#818cf8",
+    color: "#818CF8",
     content: [
       {
         heading: "Personal Information",
@@ -33,7 +33,7 @@ const SECTIONS = [
     id: "how-we-use",
     icon: Eye,
     title: "How We Use Your Information",
-    color: "#a78bfa",
+    color: "#A5B4FC",
     content: [
       {
         heading: "Service Delivery",
@@ -57,7 +57,7 @@ const SECTIONS = [
     id: "data-sharing",
     icon: Globe,
     title: "Data Sharing & Disclosure",
-    color: "#6366f1",
+    color: "#4F46E5",
     content: [
       {
         heading: "We Do Not Sell Your Data",
@@ -121,7 +121,7 @@ const SECTIONS = [
     id: "data-retention",
     icon: Trash2,
     title: "Data Retention",
-    color: "#6366f1",
+    color: "#4F46E5",
     content: [
       {
         heading: "Retention Period",
@@ -137,7 +137,7 @@ const SECTIONS = [
     id: "cookies",
     icon: Bell,
     title: "Cookies Policy",
-    color: "#818cf8",
+    color: "#818CF8",
     content: [
       {
         heading: "Essential Cookies",
@@ -157,7 +157,7 @@ const SECTIONS = [
     id: "contact",
     icon: Mail,
     title: "Contact Us",
-    color: "#a78bfa",
+    color: "#A5B4FC",
     content: [
       {
         heading: "Privacy Inquiries",
@@ -183,9 +183,9 @@ function AccordionSection({ section, index }) {
       transition={{ ...SPRING, delay: index * 0.04 }}
       style={{
         borderRadius: 18,
-        border: "1px solid rgba(99,102,241,0.12)",
+        border: "1px solid rgba(79,70,229,0.12)",
         background: open
-          ? "rgba(99,102,241,0.04)"
+          ? "rgba(79,70,229,0.04)"
           : "rgba(255,255,255,0.02)",
         overflow: "hidden",
         transition: "background 0.25s ease",
@@ -233,7 +233,7 @@ function AccordionSection({ section, index }) {
           transition={{ duration: 0.22 }}
           style={{ flexShrink: 0 }}
         >
-          <ChevronDown size={16} style={{ color: open ? "#818cf8" : "#334155" }} />
+          <ChevronDown size={16} style={{ color: open ? "#818CF8" : "#334155" }} />
         </motion.span>
       </button>
 
@@ -252,7 +252,7 @@ function AccordionSection({ section, index }) {
               {/* Divider */}
               <div style={{
                 height: 1,
-                background: "linear-gradient(90deg, transparent, rgba(99,102,241,0.2) 40%, rgba(99,102,241,0.2) 60%, transparent)",
+                background: "linear-gradient(90deg, transparent, rgba(79,70,229,0.2) 40%, rgba(79,70,229,0.2) 60%, transparent)",
               }} />
 
               {section.content.map((block, i) => (
@@ -270,7 +270,7 @@ function AccordionSection({ section, index }) {
                   </p>
                   <p style={{
                     fontSize: "13.5px",
-                    color: "#64748b",
+                    color: "#64748B",
                     lineHeight: 1.8,
                     margin: 0,
                     fontFamily: "'Inter', sans-serif",
@@ -293,7 +293,7 @@ export default function PrivacyPolicy() {
       minHeight: "100vh",
       background: "linear-gradient(180deg, #07071a 0%, #0a0a1e 50%, #0d0d22 100%)",
       fontFamily: "'Inter', 'SF Pro Display', -apple-system, sans-serif",
-      color: "#94a3b8",
+      color: "#64748B",
       position: "relative",
       overflow: "hidden",
     }}>
@@ -313,7 +313,7 @@ export default function PrivacyPolicy() {
         <div style={{
           position: "absolute", bottom: "10%", left: "30%",
           width: 400, height: 400, borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(99,102,241,0.04), transparent 70%)",
+          background: "radial-gradient(circle, rgba(79,70,229,0.04), transparent 70%)",
         }} />
       </div>
 
@@ -334,15 +334,15 @@ export default function PrivacyPolicy() {
             style={{
               display: "inline-flex", alignItems: "center", gap: 8,
               padding: "7px 16px", borderRadius: 999,
-              background: "rgba(99,102,241,0.08)",
-              border: "1px solid rgba(99,102,241,0.2)",
+              background: "rgba(79,70,229,0.08)",
+              border: "1px solid rgba(79,70,229,0.2)",
               marginBottom: "1.5rem",
             }}
           >
-            <Shield size={13} style={{ color: "#818cf8" }} />
+            <Shield size={13} style={{ color: "#818CF8" }} />
             <span style={{
               fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em",
-              textTransform: "uppercase", color: "#818cf8",
+              textTransform: "uppercase", color: "#818CF8",
             }}>
               Privacy Policy
             </span>
@@ -351,12 +351,12 @@ export default function PrivacyPolicy() {
           <h1 style={{
             fontSize: "clamp(30px, 6vw, 52px)",
             fontWeight: 800,
-            fontStyle: "italic",
-            fontFamily: "'Times New Roman', Times, Georgia, serif",
+            fontStyle: "normal",
+            fontFamily: "'Figtree', 'Inter', system-ui, -apple-system, sans-serif",
             letterSpacing: "-0.01em",
             lineHeight: 1.15,
             margin: "0 0 1rem",
-            color: "#f1f5f9",
+            color: "#1E293B",
           }}>
             Your Privacy,{" "}
             <span style={{
@@ -371,9 +371,9 @@ export default function PrivacyPolicy() {
 
           <p style={{
             fontSize: "15px",
-            fontStyle: "italic",
-            fontFamily: "'Times New Roman', Times, Georgia, serif",
-            color: "#475569",
+            fontStyle: "normal",
+            fontFamily: "'Figtree', 'Inter', system-ui, -apple-system, sans-serif",
+            color: "#64748B",
             lineHeight: 1.75,
             maxWidth: 520,
             margin: "0 auto 1.5rem",
@@ -385,16 +385,16 @@ export default function PrivacyPolicy() {
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 7,
             padding: "6px 14px", borderRadius: 8,
-            background: "rgba(99,102,241,0.05)",
-            border: "1px solid rgba(99,102,241,0.1)",
+            background: "rgba(79,70,229,0.05)",
+            border: "1px solid rgba(79,70,229,0.1)",
           }}>
             <div style={{
               width: 5, height: 5, borderRadius: "50%",
               background: "#22c55e",
               boxShadow: "0 0 6px rgba(34,197,94,0.5)",
             }} />
-            <span style={{ fontSize: "11.5px", color: "#475569" }}>
-              Last updated: <strong style={{ color: "#64748b" }}>{LAST_UPDATED}</strong>
+            <span style={{ fontSize: "11.5px", color: "#64748B" }}>
+              Last updated: <strong style={{ color: "#64748B" }}>{LAST_UPDATED}</strong>
             </span>
           </div>
         </motion.div>
@@ -407,29 +407,29 @@ export default function PrivacyPolicy() {
           style={{
             borderRadius: 20,
             background: "linear-gradient(135deg, rgba(67,56,202,0.12) 0%, rgba(124,58,237,0.08) 100%)",
-            border: "1px solid rgba(99,102,241,0.18)",
+            border: "1px solid rgba(79,70,229,0.18)",
             padding: "20px 22px",
             marginBottom: "2rem",
           }}
         >
-          <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#818cf8", margin: "0 0 12px" }}>
-            TL;DR — The Short Version
+          <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#818CF8", margin: "0 0 12px" }}>
+            TL;DR â€” The Short Version
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
             {[
-              { icon: "🔒", text: "We never sell your personal data" },
-              { icon: "📧", text: "You can opt out of emails anytime" },
-              { icon: "🗑️", text: "Request data deletion at any time" },
-              { icon: "🌐", text: "Your data stays secure & encrypted" },
+              { icon: "ðŸ”’", text: "We never sell your personal data" },
+              { icon: "ðŸ“§", text: "You can opt out of emails anytime" },
+              { icon: "ðŸ—‘ï¸", text: "Request data deletion at any time" },
+              { icon: "ðŸŒ", text: "Your data stays secure & encrypted" },
             ].map((item, i) => (
               <div key={i} style={{
                 display: "flex", alignItems: "center", gap: 10,
                 padding: "10px 14px", borderRadius: 12,
-                background: "rgba(99,102,241,0.06)",
-                border: "1px solid rgba(99,102,241,0.1)",
+                background: "#FFFFFF",
+                border: "1px solid rgba(79,70,229,0.1)",
               }}>
                 <span style={{ fontSize: "16px" }}>{item.icon}</span>
-                <span style={{ fontSize: "12.5px", color: "#94a3b8", fontWeight: 500 }}>{item.text}</span>
+                <span style={{ fontSize: "12.5px", color: "#64748B", fontWeight: 500 }}>{item.text}</span>
               </div>
             ))}
           </div>
@@ -451,7 +451,7 @@ export default function PrivacyPolicy() {
           style={{
             borderRadius: 22,
             background: "linear-gradient(135deg, rgba(67,56,202,0.1) 0%, rgba(124,58,237,0.08) 100%)",
-            border: "1px solid rgba(99,102,241,0.18)",
+            border: "1px solid rgba(79,70,229,0.18)",
             padding: "28px 24px",
             textAlign: "center",
           }}
@@ -459,20 +459,20 @@ export default function PrivacyPolicy() {
           <div style={{
             width: 48, height: 48, borderRadius: 14,
             background: "linear-gradient(135deg, rgba(67,56,202,0.2), rgba(124,58,237,0.15))",
-            border: "1px solid rgba(99,102,241,0.2)",
+            border: "1px solid rgba(79,70,229,0.2)",
             display: "flex", alignItems: "center", justifyContent: "center",
             margin: "0 auto 1rem",
           }}>
-            <Mail size={20} style={{ color: "#818cf8" }} />
+            <Mail size={20} style={{ color: "#818CF8" }} />
           </div>
 
           <h3 style={{
-            fontSize: "18px", fontWeight: 700, color: "#e2e8f0",
+            fontSize: "18px", fontWeight: 700, color: "#334155",
             letterSpacing: "-0.02em", margin: "0 0 0.4rem",
           }}>
             Have Privacy Questions?
           </h3>
-          <p style={{ fontSize: "13.5px", color: "#475569", margin: "0 0 1.4rem", lineHeight: 1.7 }}>
+          <p style={{ fontSize: "13.5px", color: "#64748B", margin: "0 0 1.4rem", lineHeight: 1.7 }}>
             We're here to help. Reach out to our team and we'll respond within 7 business days.
           </p>
 
@@ -515,3 +515,5 @@ export default function PrivacyPolicy() {
     </div>
   );
 }
+
+

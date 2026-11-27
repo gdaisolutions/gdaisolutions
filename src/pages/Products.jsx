@@ -1,75 +1,101 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
+import vehicoImg from "../assets/vehico-crm.jpg";
+import cdmsImg from "../assets/cdms.jpg";
 
 const products = [
   {
     id: 1,
+    icon: "🚗",
+    title: "Vehico CRM",
+    tag: "Automotive & Fleet",
+    statusBadge: "Live in Production",
+    tagline: "Vehicle & Automotive Management Platform",
+    description: "A centralized CRM solution designed to streamline automotive business operations, customer relationship management, vehicle records, sales activities, and workflow tracking.",
+    color: "#2563EB",
+    variant: "featured",
+    image: vehicoImg,
+  },
+  {
+    id: 2,
+    icon: "💻",
+    title: "CDMS",
+    tag: "Digital Management",
+    statusBadge: "Live in Production",
+    tagline: "Centralized Digital Management Platform",
+    description: "A digital management solution designed to organize information, simplify administrative processes, and provide a centralized platform for efficient data and workflow management.",
+    color: "#7C3AED",
+    variant: "featured",
+    image: cdmsImg,
+  },
+  {
+    id: 3,
     icon: "👥",
     title: "CRM Solution",
     tag: "Sales & Marketing",
     tagline: "Relationships that convert.",
     description: "An intelligent CRM that unifies your sales pipeline, marketing campaigns, and customer data in one place. Track every interaction, automate follow-ups, and get AI-driven insights to close deals faster.",
-    color: "#6366F1",
-    variant: "featured",
+    color: "#4F46E5",
+    variant: "default",
     image: "https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=800&auto=format&fit=crop",
   },
   {
-    id: 2,
+    id: 4,
     icon: "📊",
     title: "ERP System",
     tag: "Operations",
     tagline: "Your entire business, one dashboard.",
     description: "Scalable ERP covering finance, HR, supply chain, and procurement — fully integrated so your teams always work from a single source of truth.",
-    color: "#3B82F6",
+    color: "#6366F1",
     variant: "default",
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop",
   },
   {
-    id: 3,
+    id: 5,
     icon: "🛒",
     title: "E-Commerce Suite",
     tag: "Commerce",
     tagline: "Sell globally, scale instantly.",
     description: "A secure, high-performance storefront platform built for global transactions — with inventory sync, multi-currency support, and conversion-optimised checkout flows.",
-    color: "#8B5CF6",
+    color: "#0284C7",
     variant: "default",
     image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=800&auto=format&fit=crop",
   },
   {
   id: 4,
-  icon: "🎓",
+  icon: "ðŸŽ“",
   title: "School ERP",
   tag: "Education",
   tagline: "Smarter schools start here.",
-  description: "Complete institution management for attendance, exams, fees, and staff — giving educators and administrators more time for what matters most.",
+  description: "Complete institution management for attendance, exams, fees, and staff â€” giving educators and administrators more time for what matters most.",
   color: "#06B6D4",
   variant: "accent",
   image: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop",
 },
   {
     id: 5,
-    icon: "🤖",
+    icon: "ðŸ¤–",
     title: "AI Analytics Dashboard",
     tag: "Intelligence",
     tagline: "Data that thinks ahead.",
-    description: "Transform raw business data into predictive insights with AI-driven visual dashboards, trend forecasting, and anomaly detection — no data scientist required.",
-    color: "#6366F1",
+    description: "Transform raw business data into predictive insights with AI-driven visual dashboards, trend forecasting, and anomaly detection â€” no data scientist required.",
+    color: "#4F46E5",
     variant: "featured",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
   },
   {
     id: 6,
-    icon: "💼",
+    icon: "ðŸ’¼",
     title: "HR & Payroll System",
     tag: "Human Resources",
     tagline: "People-first, process-perfect.",
-    description: "Automate payroll runs, track attendance, manage appraisals, and keep your workforce data compliant — all from a single HR hub your team will actually use.",
-    color: "#3B82F6",
+    description: "Automate payroll runs, track attendance, manage appraisals, and keep your workforce data compliant â€” all from a single HR hub your team will actually use.",
+    color: "#6366F1",
     variant: "default",
     image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop",
   },
   {
     id: 7,
-    icon: "📦",
+    icon: "ðŸ“¦",
     title: "Inventory Management",
     tag: "Supply Chain",
     tagline: "Zero stockouts. Zero guesswork.",
@@ -80,40 +106,40 @@ const products = [
   },
   {
     id: 8,
-    icon: "📋",
+    icon: "ðŸ“‹",
     title: "Project Management Tool",
     tag: "Productivity",
     tagline: "Ship faster. Together.",
-    description: "Collaborative project workspace with task boards, automated workflows, progress tracking, and team workload views — so nothing falls through the cracks.",
-    color: "#F59E0B",
+    description: "Collaborative project workspace with task boards, automated workflows, progress tracking, and team workload views â€” so nothing falls through the cracks.",
+    color: "#0284C7",
     variant: "default",
     image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop",
   },
   {
     id: 9,
-    icon: "💬",
+    icon: "ðŸ’¬",
     title: "AI Chatbot",
     tag: "Customer Support",
     tagline: "24/7 support that never sleeps.",
     description: "Deploy intelligent conversational agents across your website, WhatsApp, and social media. Handle queries, qualify leads, and escalate complex issues seamlessly.",
-    color: "#6366F1",
+    color: "#4F46E5",
     variant: "featured",
     image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop",
   },
   {
     id: 10,
-    icon: "⚙️",
+    icon: "âš™ï¸",
     title: "Workflow Automation Suite",
     tag: "Automation",
     tagline: "Automate the repetitive.",
-    description: "Design powerful no-code workflows with drag-and-drop triggers, conditional logic, and cross-app integrations — cutting manual work by up to 80%.",
-    color: "#6366F1",
+    description: "Design powerful no-code workflows with drag-and-drop triggers, conditional logic, and cross-app integrations â€” cutting manual work by up to 80%.",
+    color: "#4F46E5",
     variant: "accent",
     image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=800&auto=format&fit=crop",
   },
   {
     id: 11,
-    icon: "📣",
+    icon: "ðŸ“£",
     title: "Marketing Automation",
     tag: "Marketing",
     tagline: "Campaigns that run themselves.",
@@ -124,18 +150,18 @@ const products = [
   },
   {
     id: 12,
-    icon: "📈",
+    icon: "ðŸ“ˆ",
     title: "BI Dashboard Pro",
     tag: "Business Intelligence",
     tagline: "Decisions backed by data.",
     description: "Build customisable, interactive business intelligence dashboards with live data connectors, drill-down reports, and shareable executive snapshots.",
-    color: "#3B82F6",
+    color: "#6366F1",
     variant: "default",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop",
   },
   {
     id: 13,
-    icon: "☁️",
+    icon: "â˜ï¸",
     title: "CloudOps Manager",
     tag: "Cloud",
     tagline: "Cloud without the chaos.",
@@ -146,7 +172,7 @@ const products = [
   },
   {
     id: 14,
-    icon: "🔒",
+    icon: "ðŸ”’",
     title: "DevSecOps Platform",
     tag: "Security",
     tagline: "Security baked in.",
@@ -157,12 +183,12 @@ const products = [
   },
   {
     id: 15,
-    icon: "🌐",
+    icon: "ðŸŒ",
     title: "Edge Cloud Network",
     tag: "Infrastructure",
     tagline: "Speed at the edge.",
-    description: "Ultra-fast content delivery and edge compute powered by a distributed global network — minimising latency wherever users are.",
-    color: "#8B5CF6",
+    description: "Ultra-fast content delivery and edge compute powered by a distributed global network â€” minimising latency wherever users are.",
+    color: "#0284C7",
     variant: "default",
     image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800&auto=format&fit=crop",
   },
@@ -170,9 +196,9 @@ const products = [
 
 const categories = ["All", "Intelligence", "Operations", "Commerce", "Cloud", "Automation", "Security"];
 
-const FONT = "'Times New Roman', Times, serif";
+const FONT = "'Figtree', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif";
 
-/* ── Card Image (shared) ── */
+/* â”€â”€ Card Image (shared) â”€â”€ */
 function CardImage({ src, alt, color, height = 110 }) {
   const [failed, setFailed] = useState(false);
   return (
@@ -206,7 +232,7 @@ function CardImage({ src, alt, color, height = 110 }) {
           position: "absolute",
           inset: 0,
           background:
-            "linear-gradient(180deg, rgba(5,8,22,0.05) 0%, rgba(5,8,22,0.65) 100%), linear-gradient(120deg, " +
+            "linear-gradient(180deg, transparent 0%, rgba(15,23,42,0.1) 100%), linear-gradient(120deg, " +
             color +
             "30, transparent 60%)",
         }}
@@ -215,7 +241,7 @@ function CardImage({ src, alt, color, height = 110 }) {
   );
 }
 
-/* ── Featured Card ── */
+/* â”€â”€ Featured Card â”€â”€ */
 function FeaturedCard({ product, index }) {
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -247,7 +273,7 @@ function FeaturedCard({ product, index }) {
       }} />
       <div style={{
         position: "absolute", left: 3, right: 0, top: 120, bottom: 0,
-        background: hovered ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.02)",
+        background: hovered ? "rgba(99,102,241,0.06)" : "rgba(255,255,255,0.02)",
         border: "1px solid " + (hovered ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.06)"),
         borderLeft: "none",
         borderTop: "none",
@@ -260,22 +286,40 @@ function FeaturedCard({ product, index }) {
         display: "flex", flexDirection: "column", gap: "0.5rem",
         minHeight: 220,
       }}>
-        <div style={{
-          display: "inline-flex", alignSelf: "flex-start",
-          padding: "3px 10px", borderRadius: 100,
-          background: product.color + "15",
-          border: "1px solid " + product.color + "30",
-          marginBottom: "1rem",
-          marginTop: "-2.1rem",
-          backdropFilter: "blur(8px)",
-        }}>
-          <span style={{
-            fontSize: "0.58rem", fontWeight: 600,
-            letterSpacing: "0.12em", textTransform: "uppercase",
-            color: product.color, fontFamily: FONT, fontStyle: "italic",
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginBottom: "0.8rem", marginTop: "-2.1rem" }}>
+          <div style={{
+            display: "inline-flex",
+            padding: "3px 10px", borderRadius: 100,
+            background: product.color + "15",
+            border: "1px solid " + product.color + "30",
+            backdropFilter: "blur(8px)",
           }}>
-            {product.tag}
-          </span>
+            <span style={{
+              fontSize: "0.58rem", fontWeight: 600,
+              letterSpacing: "0.12em", textTransform: "uppercase",
+              color: product.color, fontFamily: FONT, fontStyle: "normal",
+            }}>
+              {product.tag}
+            </span>
+          </div>
+          {product.statusBadge && (
+            <div style={{
+              display: "inline-flex", alignItems: "center", gap: 5,
+              padding: "3px 10px", borderRadius: 100,
+              background: "rgba(16,185,129,0.12)",
+              border: "1px solid rgba(16,185,129,0.3)",
+              backdropFilter: "blur(8px)",
+            }}>
+              <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#10B981" }} />
+              <span style={{
+                fontSize: "0.58rem", fontWeight: 700,
+                letterSpacing: "0.08em", textTransform: "uppercase",
+                color: "#059669", fontFamily: FONT, fontStyle: "normal",
+              }}>
+                {product.statusBadge}
+              </span>
+            </div>
+          )}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "0.25rem" }}>
           <span style={{
@@ -286,28 +330,42 @@ function FeaturedCard({ product, index }) {
             {product.icon}
           </span>
           <h3 style={{
-            margin: 0, fontSize: "clamp(0.95rem, 2.5vw, 1.2rem)",
-            fontWeight: 700, color: "#F1F5F9",
-            letterSpacing: "-0.01em", lineHeight: 1.2,
-            fontFamily: FONT, fontStyle: "italic",
+            margin: 0, fontSize: "clamp(1.05rem, 2.5vw, 1.25rem)",
+            fontWeight: 800, color: "#0A1124",
+            letterSpacing: "-0.015em", lineHeight: 1.2,
+            fontFamily: FONT, fontStyle: "normal",
           }}>
             {product.title}
           </h3>
         </div>
         <p style={{
-          margin: "0 0 0.6rem", fontSize: "0.78rem",
-          color: product.color, fontWeight: 500,
-          fontStyle: "italic", fontFamily: FONT,
+          margin: "0 0 0.5rem", fontSize: "0.82rem",
+          color: product.color, fontWeight: 600,
+          fontStyle: "normal", fontFamily: FONT,
         }}>
           {product.tagline}
         </p>
         <p style={{
-          margin: 0, fontSize: "0.78rem", color: "#64748B",
-          lineHeight: 1.7, flexGrow: 1,
-          fontFamily: FONT, fontStyle: "italic",
+          margin: 0, fontSize: "0.88rem", color: "#4D5874",
+          lineHeight: 1.6, flexGrow: 1,
+          fontFamily: FONT, fontStyle: "normal",
         }}>
           {product.description}
         </p>
+        {product.capabilities && product.capabilities.length > 0 && (
+          <div style={{ marginTop: "0.6rem", paddingTop: "0.6rem", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
+            <div style={{ fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0A1124", marginBottom: "0.35rem" }}>
+              Key capabilities
+            </div>
+            <ul style={{ margin: 0, paddingLeft: "1.1rem", listStyleType: "disc", display: "flex", flexDirection: "column", gap: 3 }}>
+              {product.capabilities.map((cap, ci) => (
+                <li key={ci} style={{ fontSize: "0.78rem", color: "#4D5874", lineHeight: 1.5 }}>
+                  {cap}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
       <div style={{
         position: "absolute", top: -30, right: -30,
@@ -320,7 +378,7 @@ function FeaturedCard({ product, index }) {
   );
 }
 
-/* ── Default Card ── */
+/* â”€â”€ Default Card â”€â”€ */
 function DefaultCard({ product, index }) {
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -352,7 +410,7 @@ function DefaultCard({ product, index }) {
       }} />
       <div style={{
         position: "absolute", left: 0, right: 0, top: 102, bottom: 0,
-        background: hovered ? "rgba(255,255,255,0.035)" : "rgba(255,255,255,0.02)",
+        background: hovered ? "rgba(99,102,241,0.05)" : "rgba(255,255,255,0.02)",
         border: "1px solid " + (hovered ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.06)"),
         borderTop: "none",
         borderRadius: "0 0 16px 16px",
@@ -371,7 +429,7 @@ function DefaultCard({ product, index }) {
             color: product.color, background: product.color + "12",
             padding: "3px 10px", borderRadius: 100,
             border: "1px solid " + product.color + "25",
-            fontFamily: FONT, fontStyle: "italic",
+            fontFamily: FONT, fontStyle: "normal",
             backdropFilter: "blur(8px)",
           }}>
             {product.tag}
@@ -386,24 +444,24 @@ function DefaultCard({ product, index }) {
         </div>
         <div>
           <h3 style={{
-            margin: 0, fontSize: "0.95rem", fontWeight: 700,
-            color: "#F1F5F9", letterSpacing: "-0.01em",
-            lineHeight: 1.25, fontFamily: FONT, fontStyle: "italic",
+            margin: 0, fontSize: "1.05rem", fontWeight: 800,
+            color: "#0A1124", letterSpacing: "-0.015em",
+            lineHeight: 1.25, fontFamily: FONT, fontStyle: "normal",
           }}>
             {product.title}
           </h3>
           <p style={{
-            margin: "2px 0 0", fontSize: "0.68rem",
-            color: product.color, fontWeight: 500,
-            fontStyle: "italic", fontFamily: FONT,
+            margin: "2px 0 0", fontSize: "0.75rem",
+            color: product.color, fontWeight: 600,
+            fontStyle: "normal", fontFamily: FONT,
           }}>
             {product.tagline}
           </p>
         </div>
         <p style={{
-          margin: 0, fontSize: "0.72rem", color: "#64748B",
-          lineHeight: 1.7, flexGrow: 1,
-          fontFamily: FONT, fontStyle: "italic",
+          margin: 0, fontSize: "0.82rem", color: "#4D5874",
+          lineHeight: 1.6, flexGrow: 1,
+          fontFamily: FONT, fontStyle: "normal",
         }}>
           {product.description}
         </p>
@@ -419,7 +477,7 @@ function DefaultCard({ product, index }) {
   );
 }
 
-/* ── Accent Card ── */
+/* â”€â”€ Accent Card â”€â”€ */
 function AccentCard({ product, index }) {
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -455,7 +513,7 @@ function AccentCard({ product, index }) {
         }} />
         <div style={{
           flex: 1,
-          background: hovered ? "rgba(255,255,255,0.03)" : "rgba(255,255,255,0.02)",
+          background: hovered ? "rgba(99,102,241,0.04)" : "rgba(255,255,255,0.02)",
           border: "1px solid " + (hovered ? "rgba(255,255,255,0.1)" : "rgba(255,255,255,0.06)"),
           borderLeft: "none",
           borderTop: "none",
@@ -472,7 +530,7 @@ function AccentCard({ product, index }) {
               color: product.color, background: product.color + "12",
               padding: "3px 10px", borderRadius: 100,
               border: "1px solid " + product.color + "25",
-              fontFamily: FONT, fontStyle: "italic",
+              fontFamily: FONT, fontStyle: "normal",
               backdropFilter: "blur(8px)",
             }}>
               {product.tag}
@@ -487,24 +545,24 @@ function AccentCard({ product, index }) {
           </div>
           <div>
             <h3 style={{
-              margin: 0, fontSize: "0.95rem", fontWeight: 700,
-              color: "#F1F5F9", letterSpacing: "-0.01em",
-              lineHeight: 1.25, fontFamily: FONT, fontStyle: "italic",
+              margin: 0, fontSize: "1.05rem", fontWeight: 800,
+              color: "#0A1124", letterSpacing: "-0.015em",
+              lineHeight: 1.25, fontFamily: FONT, fontStyle: "normal",
             }}>
               {product.title}
             </h3>
             <p style={{
-              margin: "2px 0 0", fontSize: "0.68rem",
-              color: product.color, fontWeight: 500,
-              fontStyle: "italic", fontFamily: FONT,
+              margin: "2px 0 0", fontSize: "0.75rem",
+              color: product.color, fontWeight: 600,
+              fontStyle: "normal", fontFamily: FONT,
             }}>
               {product.tagline}
             </p>
           </div>
           <p style={{
-            margin: 0, fontSize: "0.72rem", color: "#64748B",
-            lineHeight: 1.7, flexGrow: 1,
-            fontFamily: FONT, fontStyle: "italic",
+            margin: 0, fontSize: "0.82rem", color: "#4D5874",
+            lineHeight: 1.6, flexGrow: 1,
+            fontFamily: FONT, fontStyle: "normal",
           }}>
             {product.description}
           </p>
@@ -514,9 +572,9 @@ function AccentCard({ product, index }) {
   );
 }
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    MAIN COMPONENT
-═══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 export default function Products() {
   const [activeCategory, setActiveCategory] = useState("All");
 
@@ -543,16 +601,16 @@ export default function Products() {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "#050816",
-      color: "#E2E8F0",
+      background: "#F8FAFC",
+      color: "#334155",
       fontFamily: FONT,
-      fontStyle: "italic",
+      fontStyle: "normal",
     }}>
       <style>{`
         * { box-sizing: border-box; }
         ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: #050816; }
-        ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 4px; }
+        ::-webkit-scrollbar-track { background: #F8FAFC; }
+        ::-webkit-scrollbar-thumb { background: rgba(79,70,229,0.3); border-radius: 4px; }
 
         @keyframes fadeUp {
           from { opacity: 0; transform: translateY(24px); }
@@ -581,7 +639,7 @@ export default function Products() {
         }
         .cat-btn {
           background: transparent;
-          border: 1px solid rgba(99,102,241,0.2);
+          border: 1px solid rgba(79,70,229,0.2);
           color: "#64748B";
           padding: 6px 16px;
           border-radius: 100px;
@@ -591,13 +649,13 @@ export default function Products() {
           transition: all 0.2s ease;
           white-space: nowrap;
           font-family: ${FONT};
-          font-style: italic;
+          font-style: normal;
           letter-spacing: 0.03em;
         }
         .cat-btn:hover {
-          border-color: rgba(99,102,241,0.5);
-          color: "#A5B4FC";
-          background: "rgba(99,102,241,0.06)";
+          border-color: rgba(79,70,229,0.5);
+          color: "#4338CA";
+          background: "#FFFFFF";
         }
         .cat-btn.active {
           background: linear-gradient(135deg, #6366F1, #4F46E5);
@@ -637,26 +695,26 @@ export default function Products() {
         <div style={{
           position: "absolute", top: "8%", left: "12%",
           width: 400, height: 400, borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(99,102,241,0.06), transparent 70%)",
+          background: "radial-gradient(circle, rgba(79,70,229,0.06), transparent 70%)",
           animation: "drift 20s ease-in-out infinite",
         }} />
         <div style={{
           position: "absolute", bottom: "15%", right: "8%",
           width: 300, height: 300, borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(139,92,246,0.05), transparent 70%)",
+          background: "radial-gradient(circle, rgba(2,132,199,0.05), transparent 70%)",
           animation: "drift 24s ease-in-out infinite reverse",
         }} />
         <div style={{
           position: "absolute", top: "45%", left: "60%",
           width: 250, height: 250, borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(59,130,246,0.04), transparent 70%)",
+          background: "radial-gradient(circle, rgba(99,102,241,0.04), transparent 70%)",
           animation: "drift 18s ease-in-out infinite 4s",
         }} />
       </div>
 
       <div style={{ position: "relative", zIndex: 1 }}>
 
-        {/* ── HERO ── */}
+        {/* â”€â”€ HERO â”€â”€ */}
         <div style={{
           textAlign: "center",
           padding: "4rem 1.25rem 2.5rem",
@@ -665,8 +723,8 @@ export default function Products() {
         }} className="hero-anim">
           <div style={{
             display: "inline-flex", alignItems: "center", gap: 8,
-            background: "rgba(99,102,241,0.1)",
-            border: "1px solid rgba(99,102,241,0.25)",
+            background: "rgba(79,70,229,0.1)",
+            border: "1px solid rgba(79,70,229,0.25)",
             borderRadius: 100, padding: "5px 16px 5px 10px",
             marginBottom: "2rem",
           }}>
@@ -685,19 +743,19 @@ export default function Products() {
           </div>
 
           <h1 style={{
-            fontSize: "clamp(1.9rem, 6vw, 3.2rem)",
-            fontWeight: 700, margin: "0 0 0.6rem",
-            letterSpacing: "-0.02em", lineHeight: 1.08,
+            fontSize: "clamp(2rem, 5.5vw, 3.4rem)",
+            fontWeight: 800, margin: "0 0 0.8rem",
+            letterSpacing: "-0.035em", lineHeight: 1.08,
           }}>
             <span className="shimmer-text">Built for scale.</span>
             <br />
-            <span style={{ color: "#F1F5F9" }}>Designed to win.</span>
+            <span style={{ color: "#0A1124" }}>Designed to win.</span>
           </h1>
 
           <p style={{
-            fontSize: "clamp(0.82rem, 2.2vw, 0.95rem)",
-            color: "#64748B", lineHeight: 1.75,
-            maxWidth: 460, margin: "0 auto 1.75rem",
+            fontSize: "clamp(0.9rem, 2.2vw, 1.05rem)",
+            color: "#4D5874", lineHeight: 1.6,
+            maxWidth: 480, margin: "0 auto 1.75rem",
           }}>
             Fifteen enterprise-grade products. One unified ecosystem. Powered by AI, built for the teams that refuse to settle.
           </p>
@@ -731,17 +789,17 @@ export default function Products() {
 
           <div style={{
             height: 1,
-            background: "linear-gradient(90deg, transparent, rgba(99,102,241,0.3), rgba(99,102,241,0.08), transparent)",
+            background: "linear-gradient(90deg, transparent, rgba(79,70,229,0.3), rgba(79,70,229,0.08), transparent)",
             margin: "0 auto",
           }} />
         </div>
 
-        {/* ── CATEGORY FILTER ── */}
+        {/* â”€â”€ CATEGORY FILTER â”€â”€ */}
         <div style={{
           position: "sticky", top: 0, zIndex: 50,
           backdropFilter: "blur(20px)",
-          background: "rgba(5,8,22,0.9)",
-          borderBottom: "1px solid rgba(99,102,241,0.08)",
+          background: "rgba(255,255,255,0.85)",
+          borderBottom: "1px solid rgba(79,70,229,0.08)",
           padding: "0.7rem 1.25rem",
         }}>
           <div style={{
@@ -762,15 +820,15 @@ export default function Products() {
           </div>
         </div>
 
-        {/* ── PRODUCT GRID ── */}
+        {/* â”€â”€ PRODUCT GRID â”€â”€ */}
         <div style={{
           maxWidth: 1100, margin: "0 auto",
           padding: "1.25rem 0.85rem 5rem",
         }}>
           {filtered.length === 0 ? (
             <div style={{ textAlign: "center", padding: "4rem 1rem", color: "#334155" }}>
-              <div style={{ fontSize: "2.5rem", marginBottom: "0.75rem" }}>🔍</div>
-              <p style={{ fontFamily: FONT, fontStyle: "italic" }}>No products in this category yet.</p>
+              <div style={{ fontSize: "2.5rem", marginBottom: "0.75rem" }}>ðŸ”</div>
+              <p style={{ fontFamily: FONT, fontStyle: "normal" }}>No products in this category yet.</p>
             </div>
           ) : (
             <div className="product-grid">
@@ -799,17 +857,17 @@ export default function Products() {
           )}
         </div>
 
-        {/* ── FOOTER CTA ── */}
+        {/* â”€â”€ FOOTER CTA â”€â”€ */}
         <div style={{
           textAlign: "center",
           padding: "2.5rem 1.25rem 4rem",
-          borderTop: "1px solid rgba(99,102,241,0.08)",
+          borderTop: "1px solid rgba(79,70,229,0.08)",
         }}>
           <p style={{
             color: "#334155", fontSize: "0.75rem",
             marginBottom: "1.25rem", letterSpacing: "0.06em",
           }}>
-            Built on Innovation · Powered by Intelligence
+            Built on Innovation Â· Powered by Intelligence
           </p>
           <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
             <button style={{
@@ -817,18 +875,18 @@ export default function Products() {
               background: "linear-gradient(135deg, #6366F1, #4F46E5)",
               border: "none", color: "#ffffff",
               fontWeight: 700, fontSize: "0.8rem",
-              cursor: "pointer", fontFamily: FONT, fontStyle: "italic",
+              cursor: "pointer", fontFamily: FONT, fontStyle: "normal",
               letterSpacing: "0.02em",
-              boxShadow: "0 4px 20px rgba(99,102,241,0.3)",
+              boxShadow: "0 4px 20px rgba(79,70,229,0.3)",
               transition: "all 0.2s",
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = "scale(1.03)";
-              e.currentTarget.style.boxShadow = "0 6px 28px rgba(99,102,241,0.45)";
+              e.currentTarget.style.boxShadow = "0 6px 28px rgba(79,70,229,0.45)";
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.transform = "scale(1)";
-              e.currentTarget.style.boxShadow = "0 4px 20px rgba(99,102,241,0.3)";
+              e.currentTarget.style.boxShadow = "0 4px 20px rgba(79,70,229,0.3)";
             }}
             >
               Get a Free Demo
@@ -836,18 +894,18 @@ export default function Products() {
             <button style={{
               padding: "0.65rem 1.75rem", borderRadius: 100,
               background: "transparent",
-              border: "1px solid rgba(99,102,241,0.3)",
-              color: "#A5B4FC", fontWeight: 600,
+              border: "1px solid rgba(79,70,229,0.3)",
+              color: "#4338CA", fontWeight: 600,
               fontSize: "0.8rem", cursor: "pointer",
-              fontFamily: FONT, fontStyle: "italic",
+              fontFamily: FONT, fontStyle: "normal",
               transition: "all 0.25s",
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = "#6366F1";
-              e.currentTarget.style.background = "rgba(99,102,241,0.08)";
+              e.currentTarget.style.borderColor = "#4F46E5";
+              e.currentTarget.style.background = "rgba(79,70,229,0.08)";
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = "rgba(99,102,241,0.3)";
+              e.currentTarget.style.borderColor = "rgba(79,70,229,0.3)";
               e.currentTarget.style.background = "transparent";
             }}
             >
@@ -859,3 +917,7 @@ export default function Products() {
     </div>
   );
 }
+
+
+
+
