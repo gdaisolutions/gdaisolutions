@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
 import bgDark from "../assets/bg-dark.png";
@@ -22,6 +22,9 @@ import omkarLogo from "../assets/our_clients/omkar logo.png";
 import shivNurseryLogo from "../assets/our_clients/SHIV NURSERY_logo.jpg";
 import shivparvConstructionLogo from "../assets/our_clients/SHIVPARV CONSTRUCTION_logo.jpg";
 import sparshDentalCareLogo from "../assets/our_clients/SPARSH DENTAL CARE_logo.jpg";
+import moneyprabhaLogo from "../assets/our_clients/moneyprabha_logo.png";
+import professionalConsultancyLogo from "../assets/our_clients/professional_consultancy_logo.png";
+import vaishnaviCleaningLogo from "../assets/our_clients/vaishnavi_cleaning_logo.png";
 
 import {
   Brain,
@@ -64,17 +67,17 @@ import {
   Sparkles,
 } from "lucide-react";
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    FONT CONFIG
-   Times New Roman — Italic
-══════════════════════════ */
+   Inter — Sans-Serif Clean
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
-const FONT_BODY = "'Times New Roman', Times, serif";
-const FONT_DISPLAY = "'Times New Roman', Times, serif";
+const FONT_BODY = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
+const FONT_DISPLAY = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SCROLL-REVEAL HOOK
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function useReveal(threshold = 0.12) {
   const ref = useRef(null);
@@ -128,9 +131,9 @@ function Reveal({
   );
 }
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    CARD IMAGE
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function CardImage({ src, alt, color }) {
   const [failed, setFailed] = useState(false);
@@ -160,16 +163,16 @@ function CardImage({ src, alt, color }) {
       <div
         className="absolute inset-0"
         style={{
-          background: `linear-gradient(180deg, transparent 40%, rgba(5,8,22,0.55) 100%), linear-gradient(120deg, ${color}22, transparent 60%)`,
+          background: `linear-gradient(180deg, transparent 40%, rgba(15,23,42,0.05) 100%), linear-gradient(120deg, ${color}22, transparent 60%)`,
         }}
       />
     </div>
   );
 }
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    CLIENTS MARQUEE
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function ClientsMarquee({ items }) {
   const loop = [...items, ...items];
@@ -248,9 +251,9 @@ function ClientsMarquee({ items }) {
   );
 }
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    DATA
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const services = [
   {
@@ -260,8 +263,8 @@ const services = [
       "Transform business operations with intelligent automation and AI-driven decision making.",
     value:
       "Reduce overhead while improving decision accuracy at scale.",
-    color: "#6366F1",
-    bg: "rgba(99,102,241,0.08)",
+    color: "#4F46E5",
+    bg: "rgba(79,70,229,0.08)",
     image:
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?q=80&w=800&auto=format&fit=crop",
   },
@@ -272,8 +275,8 @@ const services = [
       "Deploy autonomous agents that handle multi-step tasks and workflows without human intervention.",
     value:
       "Extend your team's capacity with agents that work around the clock.",
-    color: "#3B82F6",
-    bg: "rgba(59,130,246,0.08)",
+    color: "#6366F1",
+    bg: "rgba(99,102,241,0.08)",
     image:
       "https://images.unsplash.com/photo-1531746790731-6c087fecd65a?q=80&w=800&auto=format&fit=crop",
   },
@@ -284,8 +287,8 @@ const services = [
       "Context-aware conversational interfaces that resolve queries and support customers in real time.",
     value:
       "Deliver instant, consistent support across every touchpoint.",
-    color: "#8B5CF6",
-    bg: "rgba(139,92,246,0.08)",
+    color: "#0284C7",
+    bg: "rgba(2,132,199,0.08)",
     image:
       "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=800&auto=format&fit=crop",
   },
@@ -307,9 +310,9 @@ const services = [
     description:
       "Scalable digital products engineered with precision to support long-term business growth.",
     value:
-      "Built to last — architecture that scales with your ambitions.",
-    color: "#6366F1",
-    bg: "rgba(99,102,241,0.08)",
+      "Built to last â€” architecture that scales with your ambitions.",
+    color: "#4F46E5",
+    bg: "rgba(79,70,229,0.08)",
     image:
       "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=800&auto=format&fit=crop",
   },
@@ -320,8 +323,8 @@ const services = [
       "High-performance web platforms with modern UI/UX that turn complex workflows into seamless experiences.",
     value:
       "Conversion-focused interfaces backed by rock-solid engineering.",
-    color: "#3B82F6",
-    bg: "rgba(59,130,246,0.08)",
+    color: "#6366F1",
+    bg: "rgba(99,102,241,0.08)",
     image:
       "https://images.unsplash.com/photo-1547658719-da2b51169166?q=80&w=800&auto=format&fit=crop",
   },
@@ -332,8 +335,8 @@ const services = [
       "Native and cross-platform mobile apps designed for engagement, retention, and real-world utility.",
     value:
       "Put your business in your customers' pockets.",
-    color: "#8B5CF6",
-    bg: "rgba(139,92,246,0.08)",
+    color: "#0284C7",
+    bg: "rgba(2,132,199,0.08)",
     image:
       "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop",
   },
@@ -343,7 +346,7 @@ const services = [
     description:
       "Enterprise resource planning that unifies operations, inventory, finance, and supply chain.",
     value:
-      "Full operational visibility — in one system.",
+      "Full operational visibility â€” in one system.",
     color: "#64748B",
     bg: "rgba(100,116,139,0.08)",
     image:
@@ -367,7 +370,7 @@ const services = [
     description:
       "Infrastructure design, cloud migration, and managed services for reliability and global reach.",
     value:
-      "Enterprise-grade uptime — without the enterprise overhead.",
+      "Enterprise-grade uptime â€” without the enterprise overhead.",
     color: "#0EA5E9",
     bg: "rgba(14,165,233,0.08)",
     image:
@@ -380,8 +383,8 @@ const services = [
       "Transform raw data into strategic intelligence with pipelines, models, and executive reports.",
     value:
       "Stop guessing. Start deciding with real data.",
-    color: "#F59E0B",
-    bg: "rgba(245,158,11,0.08)",
+    color: "#0284C7",
+    bg: "rgba(2,132,199,0.08)",
     image:
       "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop",
   },
@@ -404,7 +407,7 @@ const services = [
       "CI/CD pipelines, container orchestration, and infrastructure-as-code for confident shipping.",
     value:
       "Faster releases, zero-downtime deployments, full audit trails.",
-    color: "#475569",
+    color: "#64748B",
     bg: "rgba(71,85,105,0.08)",
     image:
       "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?q=80&w=800&auto=format&fit=crop",
@@ -419,7 +422,7 @@ const products = [
       "End-to-end enterprise resource planning built for operational clarity.",
     useCase:
       "Unify procurement, finance, inventory, and HR in one auditable system.",
-    color: "#6366F1",
+    color: "#4F46E5",
     image:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop",
   },
@@ -430,7 +433,7 @@ const products = [
       "Modern workforce management built for growing organizations.",
     useCase:
       "Automate payroll, attendance, appraisals, and compliance at any scale.",
-    color: "#3B82F6",
+    color: "#6366F1",
     image:
       "https://images.unsplash.com/photo-1521737711867-e3b97375f902?q=80&w=800&auto=format&fit=crop",
   },
@@ -440,7 +443,7 @@ const products = [
     description:
       "Digitize appointments, billing, and patient operations with precision.",
     useCase:
-      "From consultation to discharge — every step tracked, nothing lost.",
+      "From consultation to discharge â€” every step tracked, nothing lost.",
     color: "#10B981",
     image:
       "https://images.unsplash.com/photo-1538108149393-fbbd81895907?q=80&w=800&auto=format&fit=crop",
@@ -451,8 +454,8 @@ const products = [
     description:
       "Unified academic and administrative management for modern institutions.",
     useCase:
-      "Admissions, timetables, results, and communication — one platform.",
-    color: "#8B5CF6",
+      "Admissions, timetables, results, and communication â€” one platform.",
+    color: "#0284C7",
     image:
       "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=800&auto=format&fit=crop",
   },
@@ -463,7 +466,7 @@ const products = [
       "Intelligent conversational tools trained on your business knowledge.",
     useCase:
       "Onboard faster, support smarter, surface insights on demand.",
-    color: "#6366F1",
+    color: "#4F46E5",
     image:
       "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?q=80&w=800&auto=format&fit=crop",
   },
@@ -474,7 +477,7 @@ const products = [
       "Business intelligence infrastructure built for strategic leaders.",
     useCase:
       "Connect every data source. Visualize trends. Act on what matters.",
-    color: "#F59E0B",
+    color: "#0284C7",
     image:
       "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?q=80&w=800&auto=format&fit=crop",
   },
@@ -495,7 +498,7 @@ const products = [
     description:
       "Full-stack SaaS platforms engineered around your unique business model.",
     useCase:
-      "From MVP to enterprise-grade — we build products that scale with you.",
+      "From MVP to enterprise-grade â€” we build products that scale with you.",
     color: "#0EA5E9",
     image:
       "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=800&auto=format&fit=crop",
@@ -507,7 +510,7 @@ const educationOfferings = [
     icon: Briefcase,
     title: "Internship Programs",
     description:
-      "Hands-on internships where students work on live client projects — not simulations.",
+      "Hands-on internships where students work on live client projects â€” not simulations.",
   },
   {
     icon: Award,
@@ -529,11 +532,11 @@ const educationOfferings = [
   },
 ];
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    CLIENTS
    ALL REAL LOGOS FROM
    src/assets/our_clients
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 const clients = [
   {
@@ -604,6 +607,18 @@ const clients = [
     name: "Sparsh Dental Care",
     logo: sparshDentalCareLogo,
   },
+  {
+    name: "Moneyprabha Wealth",
+    logo: moneyprabhaLogo,
+  },
+  {
+    name: "Professional Education Consultancy",
+    logo: professionalConsultancyLogo,
+  },
+  {
+    name: "Vaishnavi Glass Cleaning Service",
+    logo: vaishnaviCleaningLogo,
+  },
 ];
 
 const whyUs = [
@@ -611,7 +626,7 @@ const whyUs = [
     icon: Brain,
     title: "AI-First by Design",
     description:
-      "Every solution we build starts with the question: how can intelligence make this better? AI isn't an add-on — it's foundational.",
+      "Every solution we build starts with the question: how can intelligence make this better? AI isn't an add-on â€” it's foundational.",
   },
   {
     icon: Layers,
@@ -623,7 +638,7 @@ const whyUs = [
     icon: ShieldCheck,
     title: "Enterprise Security",
     description:
-      "Security is embedded at the architecture level — not bolted on at the end. Your data is always protected.",
+      "Security is embedded at the architecture level â€” not bolted on at the end. Your data is always protected.",
   },
   {
     icon: HeartHandshake,
@@ -685,13 +700,13 @@ const process = [
     step: "01",
     title: "Discovery & Strategy",
     description:
-      "We begin with deep listening — understanding your operations, goals, and constraints before writing a single line of code.",
+      "We begin with deep listening â€” understanding your operations, goals, and constraints before writing a single line of code.",
   },
   {
     step: "02",
     title: "Architecture & Design",
     description:
-      "We design systems with the future in mind — scalable, secure, and built on the right foundations for your use case.",
+      "We design systems with the future in mind â€” scalable, secure, and built on the right foundations for your use case.",
   },
   {
     step: "03",
@@ -707,14 +722,14 @@ const process = [
   },
 ];
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    SHARED UI PRIMITIVES
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function GlassCard({
   children,
   className = "",
-  color = "#6366F1",
+  color = "#4F46E5",
 }) {
   const [hov, setHov] = useState(false);
 
@@ -722,15 +737,11 @@ function GlassCard({
     <div
       className={`relative rounded-2xl border transition-all duration-300 ${className}`}
       style={{
-        background: hov
-          ? "rgba(255,255,255,0.055)"
-          : "rgba(255,255,255,0.03)",
-        borderColor: hov
-          ? "rgba(255,255,255,0.14)"
-          : "rgba(255,255,255,0.07)",
+        background: "#FFFFFF",
+        borderColor: hov ? "#CBD5E1" : "#E2E8F0",
         boxShadow: hov
-          ? `0 0 36px ${color}22, 0 8px 32px rgba(0,0,0,0.35)`
-          : "0 2px 16px rgba(0,0,0,0.2)",
+          ? `0 12px 30px -4px rgba(79,70,229,0.12), 0 4px 12px rgba(0,0,0,0.05)`
+          : "0 2px 10px rgba(0,0,0,0.04)",
         transform: hov ? "translateY(-4px)" : "none",
       }}
       onMouseEnter={() => setHov(true)}
@@ -743,7 +754,7 @@ function GlassCard({
 
 function SectionLabel({
   text,
-  color = "#6366F1",
+  color = "#4F46E5",
 }) {
   return (
     <div className="inline-flex items-center gap-2 mb-4">
@@ -759,7 +770,7 @@ function SectionLabel({
         style={{
           color,
           fontFamily: FONT_BODY,
-          fontStyle: "italic",
+          fontStyle: "normal",
         }}
       >
         {text}
@@ -775,9 +786,9 @@ function SectionLabel({
   );
 }
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    COUNT UP
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 function CountUp({
   target,
@@ -814,9 +825,9 @@ function CountUp({
   );
 }
 
-/* ══════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    MAIN PAGE
-══════════════════════════ */
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 
 export default function Home() {
   const [progress, setProgress] = useState(0);
@@ -842,15 +853,15 @@ export default function Home() {
     <div
       className="min-h-screen antialiased overflow-x-hidden"
       style={{
-        background: "#050816",
-        color: "#E2E8F0",
+        background: "#F8FAFC",
+        color: "#334155",
         fontFamily: FONT_BODY,
-        fontStyle: "italic",
+        fontStyle: "normal",
       }}
     >
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           NOISE OVERLAY
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <div
         className="pointer-events-none fixed inset-0 z-0"
@@ -863,42 +874,25 @@ export default function Home() {
 
       <Navbar />
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           HERO
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
-      <section className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src={bgDark}
-            alt=""
-            className="w-full h-full object-cover object-center"
-            style={{
-              opacity: 0.55,
-            }}
-          />
-
+      <section className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden" style={{ background: "#F8FAFC" }}>
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <div
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(105deg, rgba(5,8,22,0.96) 0%, rgba(5,8,22,0.80) 42%, rgba(5,8,22,0.35) 75%, rgba(5,8,22,0.15) 100%)",
+                "radial-gradient(ellipse 80% 60% at 50% -10%, rgba(79,70,229,0.12) 0%, rgba(248,250,252,0) 70%), radial-gradient(circle at 85% 30%, rgba(2,132,199,0.08) 0%, transparent 50%), radial-gradient(circle at 15% 70%, rgba(99,102,241,0.06) 0%, transparent 50%), #F8FAFC",
             }}
           />
-
           <div
-            className="absolute inset-x-0 bottom-0 h-40"
+            className="absolute inset-0 opacity-40"
             style={{
-              background:
-                "linear-gradient(to bottom, transparent, #050816)",
-            }}
-          />
-
-          <div
-            className="absolute inset-x-0 top-0 h-24"
-            style={{
-              background:
-                "linear-gradient(to bottom, #050816, transparent)",
+              backgroundImage:
+                "radial-gradient(rgba(99,102,241,0.15) 1px, transparent 1px)",
+              backgroundSize: "32px 32px",
             }}
           />
         </div>
@@ -907,7 +901,7 @@ export default function Home() {
           className="pointer-events-none absolute -left-40 top-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(99,102,241,0.18) 0%, transparent 65%)",
+              "radial-gradient(circle, rgba(79,70,229,0.18) 0%, transparent 65%)",
             filter: "blur(40px)",
           }}
         />
@@ -919,12 +913,12 @@ export default function Home() {
                 className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-5 sm:mb-7"
                 style={{
                   background:
-                    "rgba(99,102,241,0.12)",
+                    "rgba(79,70,229,0.12)",
                   border:
-                    "1px solid rgba(99,102,241,0.3)",
-                  color: "#A5B4FC",
+                    "1px solid rgba(79,70,229,0.3)",
+                  color: "#4338CA",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   animation:
                     "fadeSlideUp 0.7s cubic-bezier(.22,1,.36,1) both",
                 }}
@@ -938,10 +932,10 @@ export default function Home() {
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontWeight: 700,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontSize:
                     "clamp(2rem, 8vw, 4.5rem)",
-                  color: "#F8FAFC",
+                  color: "#0F172A",
                   animation:
                     "fadeSlideUp 0.75s 0.1s cubic-bezier(.22,1,.36,1) both",
                 }}
@@ -969,11 +963,11 @@ export default function Home() {
               <p
                 className="text-sm sm:text-base lg:text-lg leading-relaxed mb-8 sm:mb-10 max-w-lg"
                 style={{
-                  color: "#94A3B8",
+                  color: "#64748B",
                   animation:
                     "fadeSlideUp 0.75s 0.2s cubic-bezier(.22,1,.36,1) both",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontWeight: 400,
                 }}
               >
@@ -996,9 +990,9 @@ export default function Home() {
                     background:
                       "linear-gradient(135deg, #6366F1 0%, #3B82F6 100%)",
                     boxShadow:
-                      "0 0 32px rgba(99,102,241,0.4), 0 4px 20px rgba(0,0,0,0.4)",
+                      "0 0 32px rgba(79,70,229,0.4), 0 4px 20px rgba(0,0,0,0.4)",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                   }}
                 >
                   Start a Project
@@ -1013,9 +1007,9 @@ export default function Home() {
                       "rgba(255,255,255,0.05)",
                     border:
                       "1px solid rgba(255,255,255,0.12)",
-                    color: "#CBD5E1",
+                    color: "#334155",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                   }}
                 >
                   Explore Services
@@ -1052,7 +1046,7 @@ export default function Home() {
                       className="text-xl sm:text-2xl font-bold"
                       style={{
                         fontFamily: FONT_DISPLAY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                         backgroundImage:
                           "linear-gradient(135deg, #818CF8, #60A5FA)",
                         WebkitBackgroundClip:
@@ -1071,9 +1065,9 @@ export default function Home() {
                     <p
                       className="text-xs mt-0.5"
                       style={{
-                        color: "#475569",
+                        color: "#64748B",
                         fontFamily: FONT_BODY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                       }}
                     >
                       {item.label}
@@ -1097,9 +1091,9 @@ export default function Home() {
                 className="absolute top-0 right-0 w-[300px] rounded-2xl p-5 shadow-2xl"
                 style={{
                   background:
-                    "rgba(15,18,40,0.88)",
+                    "#FFFFFF",
                   border:
-                    "1px solid rgba(99,102,241,0.25)",
+                    "1px solid rgba(79,70,229,0.25)",
                   backdropFilter: "blur(20px)",
                 }}
               >
@@ -1118,9 +1112,9 @@ export default function Home() {
                     <p
                       className="text-xs font-medium"
                       style={{
-                        color: "#475569",
+                        color: "#64748B",
                         fontFamily: FONT_BODY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                       }}
                     >
                       AI ENGINE
@@ -1129,9 +1123,9 @@ export default function Home() {
                     <p
                       className="text-sm font-semibold"
                       style={{
-                        color: "#F1F5F9",
+                        color: "#1E293B",
                         fontFamily: FONT_DISPLAY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                       }}
                     >
                       Running Analysis
@@ -1151,7 +1145,7 @@ export default function Home() {
                       className="text-xs text-emerald-400 font-medium"
                       style={{
                         fontFamily: FONT_BODY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                       }}
                     >
                       Live
@@ -1173,9 +1167,9 @@ export default function Home() {
                     <span
                       className="text-sm"
                       style={{
-                        color: "#94A3B8",
+                        color: "#64748B",
                         fontFamily: FONT_BODY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                       }}
                     >
                       {item}
@@ -1197,7 +1191,7 @@ export default function Home() {
                       background:
                         "linear-gradient(90deg, #6366F1, #3B82F6)",
                       boxShadow:
-                        "0 0 8px rgba(99,102,241,0.6)",
+                        "0 0 8px rgba(79,70,229,0.6)",
                     }}
                   />
                 </div>
@@ -1205,9 +1199,9 @@ export default function Home() {
                 <p
                   className="text-xs mt-1.5"
                   style={{
-                    color: "#475569",
+                    color: "#64748B",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                   }}
                 >
                   {progress}% efficiency gain detected
@@ -1218,18 +1212,18 @@ export default function Home() {
                 className="absolute bottom-12 left-4 w-44 rounded-2xl p-4 shadow-xl"
                 style={{
                   background:
-                    "rgba(15,18,40,0.88)",
+                    "#FFFFFF",
                   border:
-                    "1px solid rgba(99,102,241,0.2)",
+                    "1px solid rgba(79,70,229,0.2)",
                   backdropFilter: "blur(16px)",
                 }}
               >
                 <p
                   className="text-xs font-medium mb-1"
                   style={{
-                    color: "#475569",
+                    color: "#64748B",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                   }}
                 >
                   AUTOMATION RATE
@@ -1239,7 +1233,7 @@ export default function Home() {
                   className="text-3xl font-bold"
                   style={{
                     fontFamily: FONT_DISPLAY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     backgroundImage:
                       "linear-gradient(135deg, #818CF8, #60A5FA)",
                     WebkitBackgroundClip:
@@ -1255,9 +1249,9 @@ export default function Home() {
                 <p
                   className="text-xs mt-0.5"
                   style={{
-                    color: "#475569",
+                    color: "#64748B",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                   }}
                 >
                   task coverage
@@ -1268,9 +1262,9 @@ export default function Home() {
                 className="absolute bottom-6 right-4 w-48 rounded-2xl p-4 shadow-xl"
                 style={{
                   background:
-                    "rgba(99,102,241,0.12)",
+                    "rgba(79,70,229,0.12)",
                   border:
-                    "1px solid rgba(99,102,241,0.25)",
+                    "1px solid rgba(79,70,229,0.25)",
                   backdropFilter: "blur(16px)",
                 }}
               >
@@ -1287,7 +1281,7 @@ export default function Home() {
                     style={{
                       color: "#818CF8",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     AI-POWERED
@@ -1297,9 +1291,9 @@ export default function Home() {
                 <p
                   className="text-sm leading-snug"
                   style={{
-                    color: "#CBD5E1",
+                    color: "#334155",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                   }}
                 >
                   Intelligent decisions at every layer of your stack
@@ -1310,7 +1304,7 @@ export default function Home() {
                 className="absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 pointer-events-none"
                 style={{
                   background:
-                    "linear-gradient(to bottom, transparent, rgba(99,102,241,0.15), transparent)",
+                    "linear-gradient(to bottom, transparent, rgba(79,70,229,0.15), transparent)",
                 }}
               />
             </div>
@@ -1352,21 +1346,21 @@ export default function Home() {
         `}</style>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           WHO WE ARE
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section
         className="py-16 md:py-28 relative overflow-hidden"
         style={{
-          background: "#080C1F",
+          background: "#FFFFFF",
         }}
       >
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-20"
           style={{
             background:
-              "linear-gradient(to bottom, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -1374,7 +1368,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
           style={{
             background:
-              "linear-gradient(to top, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -1383,17 +1377,17 @@ export default function Home() {
             <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
               <SectionLabel
                 text="Who We Are"
-                color="#6366F1"
+                color="#4F46E5"
               />
 
               <h2
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontWeight: 700,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontSize:
                     "clamp(1.5rem, 5vw, 2.8rem)",
-                  color: "#F8FAFC",
+                  color: "#0F172A",
                   lineHeight: 1.18,
                   marginBottom: "1rem",
                 }}
@@ -1407,7 +1401,7 @@ export default function Home() {
                 style={{
                   color: "#64748B",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontWeight: 400,
                 }}
               >
@@ -1424,22 +1418,22 @@ export default function Home() {
                 icon: Brain,
                 label: "AI-Native",
                 sub:
-                  "Intelligence embedded by default — not layered on after the fact.",
-                color: "#6366F1",
+                  "Intelligence embedded by default â€” not layered on after the fact.",
+                color: "#4F46E5",
               },
               {
                 icon: Layers,
                 label: "Full-Spectrum",
                 sub:
-                  "From strategy and design to deployment and support — full delivery lifecycle.",
-                color: "#3B82F6",
+                  "From strategy and design to deployment and support â€” full delivery lifecycle.",
+                color: "#6366F1",
               },
               {
                 icon: CheckCircle2,
                 label: "Outcome-Driven",
                 sub:
                   "We measure success by the business results you achieve, not features shipped.",
-                color: "#8B5CF6",
+                color: "#0284C7",
               },
             ].map((item, i) => (
               <Reveal
@@ -1469,9 +1463,9 @@ export default function Home() {
                   <h3
                     className="font-bold mb-2"
                     style={{
-                      color: "#F1F5F9",
+                      color: "#1E293B",
                       fontFamily: FONT_DISPLAY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontSize: "1rem",
                     }}
                   >
@@ -1483,7 +1477,7 @@ export default function Home() {
                     style={{
                       color: "#64748B",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontWeight: 400,
                     }}
                   >
@@ -1496,16 +1490,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           SERVICES
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section className="py-16 md:py-28 relative overflow-hidden">
         <div
           className="pointer-events-none absolute top-0 right-0 w-[500px] h-[500px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(59,130,246,0.07) 0%, transparent 65%)",
+              "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 65%)",
             filter: "blur(40px)",
           }}
         />
@@ -1516,17 +1510,17 @@ export default function Home() {
               <div className="max-w-xl">
                 <SectionLabel
                   text="What We Do"
-                  color="#6366F1"
+                  color="#4F46E5"
                 />
 
                 <h2
                   style={{
                     fontFamily: FONT_DISPLAY,
                     fontWeight: 700,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontSize:
                       "clamp(1.4rem, 5vw, 2.5rem)",
-                    color: "#F8FAFC",
+                    color: "#0F172A",
                     lineHeight: 1.2,
                   }}
                 >
@@ -1539,12 +1533,12 @@ export default function Home() {
                 className="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-semibold text-sm flex-shrink-0 transition-all duration-200 hover:-translate-y-0.5 self-start md:self-auto"
                 style={{
                   background:
-                    "rgba(255,255,255,0.04)",
+                    "rgba(99,102,241,0.06)",
                   border:
-                    "1px solid rgba(255,255,255,0.1)",
-                  color: "#CBD5E1",
+                    "1px solid #E2E8F0",
+                  color: "#334155",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                 }}
               >
                 All Services
@@ -1589,9 +1583,9 @@ export default function Home() {
                   <h3
                     className="font-semibold mb-1.5 sm:mb-2 text-sm"
                     style={{
-                      color: "#F1F5F9",
+                      color: "#1E293B",
                       fontFamily: FONT_DISPLAY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     {svc.title}
@@ -1602,7 +1596,7 @@ export default function Home() {
                     style={{
                       color: "#64748B",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontWeight: 400,
                     }}
                   >
@@ -1612,11 +1606,11 @@ export default function Home() {
                   <p
                     className="text-xs font-medium leading-snug pb-3 mb-3"
                     style={{
-                      color: "#94A3B8",
+                      color: "#64748B",
                       borderBottom:
                         "1px solid rgba(255,255,255,0.06)",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     {svc.value}
@@ -1628,7 +1622,7 @@ export default function Home() {
                     style={{
                       color: svc.color,
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     Learn More
@@ -1641,21 +1635,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PRODUCTS
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section
         className="py-16 md:py-28 relative overflow-hidden"
         style={{
-          background: "#080C1F",
+          background: "#FFFFFF",
         }}
       >
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-20"
           style={{
             background:
-              "linear-gradient(to bottom, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -1663,7 +1657,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
           style={{
             background:
-              "linear-gradient(to top, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -1671,7 +1665,7 @@ export default function Home() {
           className="pointer-events-none absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(99,102,241,0.08) 0%, transparent 65%)",
+              "radial-gradient(circle, rgba(79,70,229,0.08) 0%, transparent 65%)",
             filter: "blur(40px)",
           }}
         />
@@ -1682,17 +1676,17 @@ export default function Home() {
               <div className="max-w-xl">
                 <SectionLabel
                   text="Our Products"
-                  color="#3B82F6"
+                  color="#6366F1"
                 />
 
                 <h2
                   style={{
                     fontFamily: FONT_DISPLAY,
                     fontWeight: 700,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontSize:
                       "clamp(1.4rem, 5vw, 2.5rem)",
-                    color: "#F8FAFC",
+                    color: "#0F172A",
                     lineHeight: 1.2,
                   }}
                 >
@@ -1705,12 +1699,12 @@ export default function Home() {
                 className="group inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 rounded-full font-semibold text-sm flex-shrink-0 transition-all duration-200 hover:-translate-y-0.5 self-start md:self-auto"
                 style={{
                   background:
-                    "rgba(255,255,255,0.04)",
+                    "rgba(99,102,241,0.06)",
                   border:
-                    "1px solid rgba(255,255,255,0.1)",
-                  color: "#CBD5E1",
+                    "1px solid #E2E8F0",
+                  color: "#334155",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                 }}
               >
                 All Products
@@ -1757,9 +1751,9 @@ export default function Home() {
                   <h3
                     className="font-semibold mb-1.5 text-sm"
                     style={{
-                      color: "#F1F5F9",
+                      color: "#1E293B",
                       fontFamily: FONT_DISPLAY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     {prod.name}
@@ -1770,7 +1764,7 @@ export default function Home() {
                     style={{
                       color: "#64748B",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontWeight: 400,
                     }}
                   >
@@ -1780,11 +1774,11 @@ export default function Home() {
                   <p
                     className="text-xs font-medium leading-snug pb-3 mb-3"
                     style={{
-                      color: "#94A3B8",
+                      color: "#64748B",
                       borderBottom:
                         "1px solid rgba(255,255,255,0.06)",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     {prod.useCase}
@@ -1796,7 +1790,7 @@ export default function Home() {
                     style={{
                       color: prod.color,
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     Explore
@@ -1809,16 +1803,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           EDUCATION
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section className="py-16 md:py-28 relative overflow-hidden">
         <div
           className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(139,92,246,0.09) 0%, transparent 65%)",
+              "radial-gradient(circle, rgba(2,132,199,0.09) 0%, transparent 65%)",
             filter: "blur(50px)",
           }}
         />
@@ -1828,7 +1822,7 @@ export default function Home() {
             <Reveal>
               <SectionLabel
                 text="Education & Growth"
-                color="#8B5CF6"
+                color="#0284C7"
               />
 
               <h2
@@ -1836,10 +1830,10 @@ export default function Home() {
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontWeight: 700,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontSize:
                     "clamp(1.4rem, 5vw, 2.5rem)",
-                  color: "#F8FAFC",
+                  color: "#0F172A",
                   lineHeight: 1.2,
                 }}
               >
@@ -1851,13 +1845,13 @@ export default function Home() {
                 style={{
                   color: "#64748B",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontWeight: 400,
                 }}
               >
                 GD AI Solutions runs structured learning programs that bridge
                 the gap between academic theory and real industry practice. We
-                don't just build technology — we build the next generation of
+                don't just build technology â€” we build the next generation of
                 engineers who will carry it forward.
               </p>
 
@@ -1868,9 +1862,9 @@ export default function Home() {
                   background:
                     "linear-gradient(135deg, #6366F1 0%, #3B82F6 100%)",
                   boxShadow:
-                    "0 0 28px rgba(99,102,241,0.35)",
+                    "0 0 28px rgba(79,70,229,0.35)",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                 }}
               >
                 Explore Programs
@@ -1886,21 +1880,21 @@ export default function Home() {
                 >
                   <GlassCard
                     className="p-4 sm:p-5"
-                    color="#8B5CF6"
+                    color="#0284C7"
                   >
                     <div
                       className="w-9 sm:w-10 h-9 sm:h-10 rounded-xl flex items-center justify-center mb-3"
                       style={{
                         background:
-                          "rgba(139,92,246,0.12)",
+                          "rgba(2,132,199,0.12)",
                         border:
-                          "1px solid rgba(139,92,246,0.2)",
+                          "1px solid rgba(2,132,199,0.2)",
                       }}
                     >
                       <item.icon
                         className="w-4 sm:w-5 h-4 sm:h-5"
                         style={{
-                          color: "#A78BFA",
+                          color: "#A5B4FC",
                         }}
                       />
                     </div>
@@ -1908,9 +1902,9 @@ export default function Home() {
                     <h3
                       className="font-semibold mb-1.5 text-sm"
                       style={{
-                        color: "#F1F5F9",
+                        color: "#1E293B",
                         fontFamily: FONT_DISPLAY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                       }}
                     >
                       {item.title}
@@ -1921,7 +1915,7 @@ export default function Home() {
                       style={{
                         color: "#64748B",
                         fontFamily: FONT_BODY,
-                        fontStyle: "italic",
+                        fontStyle: "normal",
                         fontWeight: 400,
                       }}
                     >
@@ -1935,21 +1929,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           OUR CLIENTS
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section
         className="py-16 md:py-24 relative overflow-hidden"
         style={{
-          background: "#080C1F",
+          background: "#FFFFFF",
         }}
       >
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-20"
           style={{
             background:
-              "linear-gradient(to bottom, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -1957,7 +1951,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
           style={{
             background:
-              "linear-gradient(to top, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -1965,7 +1959,7 @@ export default function Home() {
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[300px] rounded-full"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(99,102,241,0.08) 0%, transparent 65%)",
+              "radial-gradient(ellipse, rgba(79,70,229,0.08) 0%, transparent 65%)",
             filter: "blur(50px)",
           }}
         />
@@ -1975,17 +1969,17 @@ export default function Home() {
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
               <SectionLabel
                 text="Our Clients"
-                color="#3B82F6"
+                color="#6366F1"
               />
 
               <h2
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontWeight: 700,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontSize:
                     "clamp(1.4rem, 5vw, 2.5rem)",
-                  color: "#F8FAFC",
+                  color: "#0F172A",
                   lineHeight: 1.2,
                 }}
               >
@@ -1997,7 +1991,7 @@ export default function Home() {
                 style={{
                   color: "#64748B",
                   fontFamily: FONT_BODY,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontWeight: 400,
                 }}
               >
@@ -2015,9 +2009,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           WHY CHOOSE US
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section className="py-16 md:py-28 relative overflow-hidden">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2025,17 +2019,17 @@ export default function Home() {
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
               <SectionLabel
                 text="Why GD AI Solutions"
-                color="#6366F1"
+                color="#4F46E5"
               />
 
               <h2
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontWeight: 700,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontSize:
                     "clamp(1.4rem, 5vw, 2.5rem)",
-                  color: "#F8FAFC",
+                  color: "#0F172A",
                   lineHeight: 1.2,
                 }}
               >
@@ -2052,16 +2046,16 @@ export default function Home() {
               >
                 <GlassCard
                   className="p-5 sm:p-6"
-                  color="#6366F1"
+                  color="#4F46E5"
                 >
                   <div className="flex items-start gap-3 sm:gap-4">
                     <div
                       className="w-9 sm:w-10 h-9 sm:h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                       style={{
                         background:
-                          "rgba(99,102,241,0.12)",
+                          "rgba(79,70,229,0.12)",
                         border:
-                          "1px solid rgba(99,102,241,0.22)",
+                          "1px solid rgba(79,70,229,0.22)",
                       }}
                     >
                       <item.icon
@@ -2076,9 +2070,9 @@ export default function Home() {
                       <h3
                         className="font-semibold mb-1.5 text-sm"
                         style={{
-                          color: "#F1F5F9",
+                          color: "#1E293B",
                           fontFamily: FONT_DISPLAY,
-                          fontStyle: "italic",
+                          fontStyle: "normal",
                         }}
                       >
                         {item.title}
@@ -2089,7 +2083,7 @@ export default function Home() {
                         style={{
                           color: "#64748B",
                           fontFamily: FONT_BODY,
-                          fontStyle: "italic",
+                          fontStyle: "normal",
                           fontWeight: 400,
                         }}
                       >
@@ -2104,21 +2098,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           INDUSTRIES
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section
         className="py-16 md:py-28 relative overflow-hidden"
         style={{
-          background: "#080C1F",
+          background: "#FFFFFF",
         }}
       >
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-20"
           style={{
             background:
-              "linear-gradient(to bottom, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -2126,7 +2120,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
           style={{
             background:
-              "linear-gradient(to top, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -2135,17 +2129,17 @@ export default function Home() {
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
               <SectionLabel
                 text="Industries We Serve"
-                color="#3B82F6"
+                color="#6366F1"
               />
 
               <h2
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontWeight: 700,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontSize:
                     "clamp(1.4rem, 5vw, 2.5rem)",
-                  color: "#F8FAFC",
+                  color: "#0F172A",
                   lineHeight: 1.2,
                 }}
               >
@@ -2162,15 +2156,15 @@ export default function Home() {
               >
                 <GlassCard
                   className="flex flex-col items-center gap-2 sm:gap-3 p-4 sm:p-5 text-center cursor-default"
-                  color="#3B82F6"
+                  color="#6366F1"
                 >
                   <div
                     className="w-10 sm:w-11 h-10 sm:h-11 rounded-xl flex items-center justify-center"
                     style={{
                       background:
-                        "rgba(59,130,246,0.12)",
+                        "rgba(99,102,241,0.12)",
                       border:
-                        "1px solid rgba(59,130,246,0.2)",
+                        "1px solid rgba(99,102,241,0.2)",
                     }}
                   >
                     <ind.icon
@@ -2184,9 +2178,9 @@ export default function Home() {
                   <span
                     className="text-xs sm:text-sm font-medium leading-snug"
                     style={{
-                      color: "#CBD5E1",
+                      color: "#334155",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     {ind.name}
@@ -2198,21 +2192,21 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           PROCESS
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section
         className="py-16 md:py-28 relative overflow-hidden"
         style={{
-          background: "#080C1F",
+          background: "#FFFFFF",
         }}
       >
         <div
           className="pointer-events-none absolute inset-x-0 top-0 h-20"
           style={{
             background:
-              "linear-gradient(to bottom, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -2220,7 +2214,7 @@ export default function Home() {
           className="pointer-events-none absolute inset-x-0 bottom-0 h-20"
           style={{
             background:
-              "linear-gradient(to top, #050816, transparent)",
+              "transparent",
           }}
         />
 
@@ -2228,7 +2222,7 @@ export default function Home() {
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] rounded-full"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(99,102,241,0.07) 0%, transparent 65%)",
+              "radial-gradient(ellipse, rgba(79,70,229,0.07) 0%, transparent 65%)",
             filter: "blur(40px)",
           }}
         />
@@ -2238,17 +2232,17 @@ export default function Home() {
             <div className="text-center max-w-xl mx-auto mb-10 sm:mb-14">
               <SectionLabel
                 text="How We Work"
-                color="#6366F1"
+                color="#4F46E5"
               />
 
               <h2
                 style={{
                   fontFamily: FONT_DISPLAY,
                   fontWeight: 700,
-                  fontStyle: "italic",
+                  fontStyle: "normal",
                   fontSize:
                     "clamp(1.4rem, 5vw, 2.5rem)",
-                  color: "#F8FAFC",
+                  color: "#0F172A",
                   lineHeight: 1.2,
                 }}
               >
@@ -2262,7 +2256,7 @@ export default function Home() {
               className="hidden lg:block absolute top-8 left-[12%] right-[12%] h-px z-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(99,102,241,0.3), rgba(59,130,246,0.3))",
+                  "linear-gradient(90deg, rgba(79,70,229,0.3), rgba(99,102,241,0.3))",
               }}
             />
 
@@ -2274,7 +2268,7 @@ export default function Home() {
               >
                 <GlassCard
                   className="p-5 sm:p-6"
-                  color="#6366F1"
+                  color="#4F46E5"
                 >
                   <div
                     className="w-10 sm:w-11 h-10 sm:h-11 rounded-xl flex items-center justify-center mb-4 sm:mb-5 text-sm font-bold text-white"
@@ -2282,9 +2276,9 @@ export default function Home() {
                       background:
                         "linear-gradient(135deg, #6366F1 0%, #3B82F6 100%)",
                       fontFamily: FONT_DISPLAY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       boxShadow:
-                        "0 0 20px rgba(99,102,241,0.3)",
+                        "0 0 20px rgba(79,70,229,0.3)",
                     }}
                   >
                     {item.step}
@@ -2293,9 +2287,9 @@ export default function Home() {
                   <h3
                     className="font-semibold mb-2 text-sm"
                     style={{
-                      color: "#F1F5F9",
+                      color: "#1E293B",
                       fontFamily: FONT_DISPLAY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     {item.title}
@@ -2306,7 +2300,7 @@ export default function Home() {
                     style={{
                       color: "#64748B",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                       fontWeight: 400,
                     }}
                   >
@@ -2319,16 +2313,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
+      {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
           CTA
-      ══════════════════════════════ */}
+      â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
 
       <section className="py-16 md:py-28 relative overflow-hidden">
         <div
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] rounded-full"
           style={{
             background:
-              "radial-gradient(ellipse, rgba(99,102,241,0.1) 0%, transparent 65%)",
+              "radial-gradient(ellipse, rgba(79,70,229,0.1) 0%, transparent 65%)",
             filter: "blur(50px)",
           }}
         />
@@ -2339,17 +2333,17 @@ export default function Home() {
               className="rounded-3xl p-7 sm:p-10 md:p-14 lg:p-16 text-center relative overflow-hidden"
               style={{
                 background:
-                  "rgba(255,255,255,0.025)",
+                  "rgba(99,102,241,0.03)",
                 border:
-                  "1px solid rgba(255,255,255,0.09)",
+                  "1px solid #E2E8F0",
                 boxShadow:
-                  "0 0 80px rgba(99,102,241,0.12), 0 24px 64px rgba(0,0,0,0.5)",
+                  "0 0 80px rgba(79,70,229,0.12), 0 24px 64px rgba(0,0,0,0.5)",
               }}
             >
               <div
                 className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full blur-3xl"
                 style={{
-                  background: "#6366F1",
+                  background: "#4F46E5",
                   opacity: 0.13,
                 }}
               />
@@ -2357,7 +2351,7 @@ export default function Home() {
               <div
                 className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 rounded-full blur-3xl"
                 style={{
-                  background: "#3B82F6",
+                  background: "#6366F1",
                   opacity: 0.1,
                 }}
               />
@@ -2367,12 +2361,12 @@ export default function Home() {
                   className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-5 sm:mb-6"
                   style={{
                     background:
-                      "rgba(99,102,241,0.12)",
+                      "rgba(79,70,229,0.12)",
                     border:
-                      "1px solid rgba(99,102,241,0.28)",
-                    color: "#A5B4FC",
+                      "1px solid rgba(79,70,229,0.28)",
+                    color: "#4338CA",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                   }}
                 >
                   <Sparkles className="w-3 sm:w-3.5 h-3 sm:h-3.5" />
@@ -2384,10 +2378,10 @@ export default function Home() {
                   style={{
                     fontFamily: FONT_DISPLAY,
                     fontWeight: 700,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontSize:
                       "clamp(1.5rem, 6vw, 3.2rem)",
-                    color: "#F8FAFC",
+                    color: "#0F172A",
                     lineHeight: 1.1,
                   }}
                 >
@@ -2400,7 +2394,7 @@ export default function Home() {
                   style={{
                     color: "#64748B",
                     fontFamily: FONT_BODY,
-                    fontStyle: "italic",
+                    fontStyle: "normal",
                     fontWeight: 400,
                   }}
                 >
@@ -2417,9 +2411,9 @@ export default function Home() {
                       background:
                         "linear-gradient(135deg, #6366F1 0%, #3B82F6 100%)",
                       boxShadow:
-                        "0 0 36px rgba(99,102,241,0.4)",
+                        "0 0 36px rgba(79,70,229,0.4)",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     Start a Conversation
@@ -2431,12 +2425,12 @@ export default function Home() {
                     className="group inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
                     style={{
                       background:
-                        "rgba(255,255,255,0.04)",
+                        "rgba(99,102,241,0.06)",
                       border:
-                        "1px solid rgba(255,255,255,0.1)",
-                      color: "#94A3B8",
+                        "1px solid #E2E8F0",
+                      color: "#64748B",
                       fontFamily: FONT_BODY,
-                      fontStyle: "italic",
+                      fontStyle: "normal",
                     }}
                   >
                     View All Services
@@ -2448,7 +2442,7 @@ export default function Home() {
                   className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mt-8 sm:mt-10 pt-6 sm:pt-8"
                   style={{
                     borderTop:
-                      "1px solid rgba(255,255,255,0.07)",
+                      "1px solid #E2E8F0",
                   }}
                 >
                   {[
@@ -2472,16 +2466,16 @@ export default function Home() {
                       <sig.icon
                         className="w-3.5 h-3.5"
                         style={{
-                          color: "#6366F1",
+                          color: "#4F46E5",
                         }}
                       />
 
                       <span
                         className="text-xs"
                         style={{
-                          color: "#475569",
+                          color: "#64748B",
                           fontFamily: FONT_BODY,
-                          fontStyle: "italic",
+                          fontStyle: "normal",
                         }}
                       >
                         {sig.text}
@@ -2498,9 +2492,13 @@ export default function Home() {
       <div
         className="h-12"
         style={{
-          background: "#050816",
+          background: "#F8FAFC",
         }}
       />
     </div>
   );
 }
+
+
+
+

@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -12,9 +12,9 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { FaFacebookF } from "react-icons/fa";
-import logo from "../../assets/logo.jpeg";
+import logo from "../../assets/logo-white.png";
 
-const EMAIL = "contact.gdaisolutions@gmail.com";
+const EMAIL = "contact@gdaisolutions.com";
 const PHONE = "+91 8767 981 515";
 const WA_NO = "918767981515";
 
@@ -90,8 +90,8 @@ export default function Footer() {
   return (
     <footer
       style={{
-        background: "linear-gradient(180deg, #0a0a1a 0%, #0d0d20 60%, #10102a 100%)",
-        color: "#94a3b8",
+        background: "linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 60%, #F1F5F9 100%)",
+        color: "#64748B",
         fontFamily: "'Inter', 'SF Pro Display', -apple-system, sans-serif",
         position: "relative",
         overflow: "hidden",
@@ -235,7 +235,7 @@ export default function Footer() {
         <div style={{
           position: "absolute", bottom: -80, right: "5%",
           width: 380, height: 380, borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(124,58,237,0.05), transparent 70%)",
+          background: "radial-gradient(circle, rgba(67,56,202,0.05), transparent 70%)",
           animation: "footer-float 30s ease-in-out infinite reverse",
         }} />
         <div style={{
@@ -249,11 +249,11 @@ export default function Footer() {
       {/* Top border glow */}
       <div style={{
         position: "absolute", top: 0, left: 0, right: 0, height: 1,
-        background: "linear-gradient(90deg, transparent, rgba(99,102,241,0.2) 30%, rgba(124,58,237,0.3) 50%, rgba(99,102,241,0.2) 70%, transparent)",
+        background: "linear-gradient(90deg, transparent, rgba(79,70,229,0.2) 30%, rgba(67,56,202,0.3) 50%, rgba(79,70,229,0.2) 70%, transparent)",
       }} />
 
    
-      {/* ── Main body ── */}
+      {/* â”€â”€ Main body â”€â”€ */}
       <div style={{ maxWidth: 1100, margin: "0 auto", padding: "3.5rem 1.5rem 2rem", position: "relative" }}>
 
         <div className="f2-top-grid" style={{ display: "flex", gap: "4rem", marginBottom: "3.5rem" }}>
@@ -264,13 +264,14 @@ export default function Footer() {
             <Link to="/" style={{ textDecoration: "none", display: "inline-flex", alignItems: "center", gap: 13, marginBottom: "1.3rem" }}>
               <div style={{
                 width: 44, height: 44, borderRadius: 14, overflow: "hidden", flexShrink: 0,
-                border: "1px solid rgba(99,102,241,0.2)",
-                boxShadow: "0 4px 20px rgba(67,56,202,0.2)",
+                background: "#FFFFFF",
+                border: "1px solid rgba(79,70,229,0.15)",
+                boxShadow: "0 2px 10px rgba(15,23,42,0.06)",
               }}>
                 <img src={logo} alt="GD AI Solutions" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
               </div>
               <div>
-                <div style={{ fontSize: "15px", fontWeight: 700, color: "#e2e8f0", letterSpacing: "-0.02em", lineHeight: 1.2 }}>
+                <div style={{ fontSize: "15px", fontWeight: 700, color: "#334155", letterSpacing: "-0.02em", lineHeight: 1.2 }}>
                   GD{" "}
                   <span style={{
                     background: "linear-gradient(135deg, #818cf8 0%, #a78bfa 100%)",
@@ -279,25 +280,25 @@ export default function Footer() {
                   Solutions
                 </div>
                 <div style={{ fontSize: "9.5px", color: "#334155", letterSpacing: "0.06em", textTransform: "uppercase", marginTop: 2 }}>
-                  Built on Innovation · Powered by Intelligence
+                  Built on Innovation Â· Powered by Intelligence
                 </div>
               </div>
             </Link>
 
-            <p style={{ fontSize: "13px", color: "#475569", lineHeight: 1.8, marginBottom: "1.6rem" }}>
+            <p style={{ fontSize: "13px", color: "#64748B", lineHeight: 1.8, marginBottom: "1.6rem" }}>
               We build AI-powered enterprise software that helps businesses operate smarter, scale faster, and make better decisions.
             </p>
 
             {/* Contact chips */}
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem", marginBottom: "1.6rem" }}>
               <a className="f2-contact-chip" href={`mailto:${EMAIL}`}>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: "#818cf8" }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, color: "#818CF8" }}>
                   <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                 </svg>
                 <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{EMAIL}</span>
               </a>
               <a className="f2-contact-chip" href={`https://wa.me/${WA_NO}`} target="_blank" rel="noopener noreferrer">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0, color: "#818cf8" }}>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style={{ flexShrink: 0, color: "#818CF8" }}>
                   <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.136.566 4.135 1.54 5.868L0 24l6.323-1.508A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.658-.497-5.188-1.367l-.371-.22-3.754.895.949-3.657-.242-.378A9.967 9.967 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
                 </svg>
                 {PHONE}
@@ -323,7 +324,7 @@ export default function Footer() {
               background: "linear-gradient(135deg, #818cf8, #a78bfa)",
               WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
               paddingBottom: "0.7rem",
-              borderBottom: "1px solid rgba(99,102,241,0.1)",
+              borderBottom: "1px solid rgba(79,70,229,0.1)",
             }}>
               Navigate
             </p>
@@ -344,12 +345,12 @@ export default function Footer() {
                   <Link to={path} className="f2-nav-link">
                     <span style={{
                       width: 28, height: 28, borderRadius: 8,
-                      background: "rgba(99,102,241,0.07)",
-                      border: "1px solid rgba(99,102,241,0.1)",
+                      background: "rgba(79,70,229,0.07)",
+                      border: "1px solid rgba(79,70,229,0.1)",
                       display: "flex", alignItems: "center", justifyContent: "center",
                       flexShrink: 0,
                     }}>
-                      <Icon size={13} style={{ color: "#6366f1" }} />
+                      <Icon size={13} style={{ color: "#4F46E5" }} />
                     </span>
                     {name}
                   </Link>
@@ -364,7 +365,7 @@ export default function Footer() {
         {/* Divider */}
         <div style={{
           height: 1,
-          background: "linear-gradient(90deg, transparent, rgba(99,102,241,0.15) 20%, rgba(124,58,237,0.2) 50%, rgba(99,102,241,0.15) 80%, transparent)",
+          background: "linear-gradient(90deg, transparent, rgba(79,70,229,0.15) 20%, rgba(67,56,202,0.2) 50%, rgba(79,70,229,0.15) 80%, transparent)",
           marginBottom: "1.6rem",
         }} />
 
@@ -374,7 +375,7 @@ export default function Footer() {
           justifyContent: "space-between", gap: "1rem",
         }}>
           <span style={{ fontSize: "12px", color: "#1e293b" }}>
-            © {year} GD AI Solutions. All rights reserved.
+            Â© {year} GD AI Solutions. All rights reserved.
           </span>
           <div style={{ display: "flex", alignItems: "center", gap: "1.4rem", flexWrap: "wrap" }}>
             <Link to="/privacy-policy" className="f2-bottom-link">Privacy Policy</Link>
@@ -386,9 +387,9 @@ export default function Footer() {
               <motion.span
                 animate={{ scale: [1, 1.3, 1] }}
                 transition={{ repeat: Infinity, duration: 1.6, ease: "easeInOut" }}
-                style={{ color: "#818cf8", fontSize: "13px", display: "inline-block" }}
+                style={{ color: "#818CF8", fontSize: "13px", display: "inline-block" }}
               >
-                ♥
+                â™¥
               </motion.span>
               in India
             </span>
@@ -398,3 +399,5 @@ export default function Footer() {
     </footer>
   );
 }
+
+
