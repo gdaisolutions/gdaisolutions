@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 
-const EMAIL = "contact.gdaisolutions@gmail.com";
+const EMAIL = "contact@gdaisolutions.com";
 
 const perks = [
   { title: "Move Fast", desc: "Ship real products used by real businesses. No red tape, just impact.", label: "Velocity" },
@@ -17,7 +17,7 @@ const openRoles = [
   { title: "UI / UX Designer", type: "Full-time", location: "Remote / Pune", tags: ["Figma", "Prototyping", "Design Systems"] },
   { title: "Business Development Executive", type: "Full-time", location: "Pune", tags: ["B2B Sales", "CRM", "SaaS"] },
   { title: "DevOps Engineer", type: "Full-time", location: "Remote", tags: ["AWS", "Docker", "CI/CD"] },
-  { title: "Intern — Any Domain", type: "Internship", location: "Remote / Hybrid", tags: ["Open to All", "6 Months", "Stipend"] },
+  { title: "Intern â€” Any Domain", type: "Internship", location: "Remote / Hybrid", tags: ["Open to All", "6 Months", "Stipend"] },
 ];
 
 const values = [
@@ -33,7 +33,7 @@ const marqueeItems = [
   "Remote Work", "Fast Growth", "Real Ownership", "Ship Fast", "AI Products",
 ];
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
+// â”€â”€ Helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 function useInView(threshold = 0.12) {
   const ref = useRef(null);
@@ -85,7 +85,7 @@ const IconBriefcase = () => (
   </svg>
 );
 
-// ── Component ─────────────────────────────────────────────────────────────────
+// â”€â”€ Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export default function Careers() {
   const [hoveredPerk, setHoveredPerk] = useState(null);
@@ -98,7 +98,7 @@ export default function Careers() {
   }, []);
 
   const handleApply = (role) => {
-    const subject = encodeURIComponent(`Application — ${role}`);
+    const subject = encodeURIComponent(`Application â€” ${role}`);
     const body = encodeURIComponent(
       `Hi GD Ai Solutions Team,\n\nI'd like to apply for the ${role} position.\n\nName: \nPhone: \nLinkedIn / Portfolio: \n\nBrief intro:\n`
     );
@@ -108,9 +108,9 @@ export default function Careers() {
   return (
     <div style={{
       minHeight: "100vh",
-      background: "#07090F",
-      fontFamily: "'Times New Roman', Georgia, serif",
-      color: "#E8EDFF",
+      background: "#F8FAFC",
+      fontFamily: "'Figtree', 'Inter', system-ui, -apple-system, sans-serif",
+      color: "#0F172A",
       overflowX: "hidden",
     }}>
       <style>{`
@@ -138,7 +138,7 @@ export default function Careers() {
           0%,100% { transform: translateY(0); }
           50%     { transform: translateY(-5px); }
         }
-        /* Slow marquee — 55s */
+        /* Slow marquee â€” 55s */
         @keyframes marquee-left {
           0%   { transform: translateX(0); }
           100% { transform: translateX(-50%); }
@@ -146,7 +146,7 @@ export default function Careers() {
 
         .shimmer {
           background: linear-gradient(90deg,
-            #B0B8D8 0%, #ffffff 25%, #7B2FFF 48%, #3B82F6 72%, #B0B8D8 100%);
+            #1E1B4B 0%, #4338CA 25%, #7C3AED 50%, #2563EB 75%, #1E1B4B 100%);
           background-size: 200% auto;
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -157,20 +157,21 @@ export default function Careers() {
         .marquee-wrap {
           overflow: hidden;
           padding: 1.1rem 0;
-          border-top: 1px solid rgba(255,255,255,0.04);
-          border-bottom: 1px solid rgba(255,255,255,0.04);
+          border-top: 1px solid rgba(0,0,0,0.06);
+          border-bottom: 1px solid rgba(0,0,0,0.06);
+          background: #FFFFFF;
         }
       
     
         .marquee-tag {
           padding: 4px 14px;
-          border: 1px solid rgba(123,47,255,0.18);
-          background: rgba(123,47,255,0.05);
-          color: #4A4070;
+          border: 1px solid rgba(123,47,255,0.2);
+          background: rgba(123,47,255,0.06);
+          color: #5B21B6;
           font-family: 'Inter', sans-serif;
-          font-size: 0.72rem; font-weight: 500;
+          font-size: 0.72rem; font-weight: 600;
           letter-spacing: 0.07em; white-space: nowrap;
-          text-transform: uppercase; border-radius: 2px;
+          text-transform: uppercase; border-radius: 4px;
         }
 
         /* Buttons */
@@ -244,19 +245,25 @@ export default function Careers() {
 
         /* Panel */
         .panel {
-          background: rgba(12,15,32,0.85);
-          transition: background 0.22s;
+          background: #FFFFFF;
+          border: 1px solid #E2E8F0;
+          box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+          transition: all 0.22s;
         }
-        .panel:hover { background: rgba(18,22,46,0.95); }
+        .panel:hover {
+          background: #FFFFFF;
+          border-color: rgba(99,102,241,0.3);
+          box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+        }
 
         /* Role card hover */
         .role-row {
-          background: rgba(12,15,32,0.85);
-          border-bottom: 1px solid rgba(255,255,255,0.05);
+          background: #FFFFFF;
+          border-bottom: 1px solid #E2E8F0;
           transition: background 0.2s;
           cursor: pointer;
         }
-        .role-row:hover { background: rgba(18,22,46,0.95); }
+        .role-row:hover { background: #F8FAFC; }
         .role-row:last-child { border-bottom: none; }
 
         /* Responsive */
@@ -301,9 +308,9 @@ export default function Careers() {
 
       <div style={{ position:"relative", zIndex:1 }}>
 
-        {/* ════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             HERO
-        ════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section style={{
           textAlign:"center",
           padding:"clamp(4.5rem,11vw,8rem) 1.25rem clamp(3rem,7vw,5rem)",
@@ -329,27 +336,27 @@ export default function Careers() {
               fontFamily:"'Inter', sans-serif",
               fontSize:"0.65rem", fontWeight:700,
               letterSpacing:"0.14em", textTransform:"uppercase", color:"#8B6FCC",
-            }}>We're Hiring · GD Ai Solutions</span>
+            }}>We're Hiring Â· GD Ai Solutions</span>
           </div>
 
           {/* Headline — italic serif like Products page */}
           <h1 style={{
             fontSize:"clamp(2.6rem,8vw,4.6rem)",
-            fontWeight:700, fontStyle:"italic",
+            fontWeight:700, fontStyle:"normal",
             letterSpacing:"-0.025em", lineHeight:1.08,
             marginBottom:"1.3rem",
             opacity: heroVisible ? 1 : 0,
             transform: heroVisible ? "translateY(0)" : "translateY(18px)",
             transition:"opacity 0.6s ease 0.07s, transform 0.6s ease 0.07s",
           }}>
-            <span style={{ color:"#D8E0F4", display:"block" }}>Build the future</span>
+            <span style={{ color:"#0F172A", display:"block" }}>Build the future</span>
             <span className="shimmer" style={{ display:"block" }}>of AI in business.</span>
           </h1>
 
           <p style={{
             fontFamily:"'Inter', sans-serif",
             fontSize:"clamp(0.92rem,2.2vw,1.05rem)",
-            color:"#3E4560", lineHeight:1.85,
+            color:"#475569", lineHeight:1.85,
             maxWidth:500, margin:"0 auto 2.5rem",
             opacity: heroVisible ? 1 : 0,
             transform: heroVisible ? "translateY(0)" : "translateY(18px)",
@@ -357,7 +364,7 @@ export default function Careers() {
           }}>
             We're a fast-moving team building AI-powered software that helps
             businesses operate smarter. If you want your work to matter from
-            day one — you're in the right place.
+            day one â€” you're in the right place.
           </p>
 
           <div className="hero-btns" style={{
@@ -367,7 +374,7 @@ export default function Careers() {
             transition:"opacity 0.6s ease 0.21s, transform 0.6s ease 0.21s",
           }}>
             <a className="btn-primary"
-              href={`mailto:${EMAIL}?subject=Job Application — GD Ai Solutions&body=Hi Team,%0A%0AI'd love to join GD Ai Solutions.%0A%0AName:%0ARole I'm applying for:%0APhone:%0ALinkedIn / Portfolio:%0A%0AA bit about me:%0A`}>
+              href={`mailto:${EMAIL}?subject=Job Application â€” GD Ai Solutions&body=Hi Team,%0A%0AI'd love to join GD Ai Solutions.%0A%0AName:%0ARole I'm applying for:%0APhone:%0ALinkedIn / Portfolio:%0A%0AA bit about me:%0A`}>
               <IconMail/> Send Your Resume
             </a>
             <a className="btn-ghost" href="#open-roles">
@@ -390,7 +397,7 @@ export default function Careers() {
               <div key={i} style={{ textAlign:"center" }}>
                 <div style={{
                   fontSize:"clamp(1.4rem,3.5vw,1.85rem)",
-                  fontWeight:700, fontStyle:"italic",
+                  fontWeight:700, fontStyle:"normal",
                   background:"linear-gradient(135deg,#9B77FF,#5B9FFA)",
                   WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent",
                   marginBottom:4,
@@ -407,9 +414,9 @@ export default function Careers() {
 
      
 
-        {/* ════════════════════════════════════════
-            WHY GD AI — PERKS
-        ════════════════════════════════════════ */}
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+            WHY GD AI â€” PERKS
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section style={{ maxWidth:1060, margin:"0 auto", padding:"0 1.25rem 6rem" }}>
           <Reveal>
             <div style={{ textAlign:"center", marginBottom:"3.5rem" }}>
@@ -420,8 +427,8 @@ export default function Careers() {
               </p>
               <h2 style={{
                 fontSize:"clamp(1.9rem,4.5vw,2.9rem)",
-                fontWeight:700, fontStyle:"italic",
-                letterSpacing:"-0.025em", color:"#DCE4FF",
+                fontWeight:700, fontStyle:"normal",
+                letterSpacing:"-0.025em", color:"#0F172A",
               }}>
                 A place where your work ships.
               </h2>
@@ -430,9 +437,7 @@ export default function Careers() {
 
           <div className="grid-3" style={{
             display:"grid", gridTemplateColumns:"repeat(3,1fr)",
-            gap:"1px",
-            border:"1px solid rgba(255,255,255,0.06)",
-            borderRadius:6, overflow:"hidden",
+            gap:"12px",
           }}>
             {perks.map((p,i) => (
               <Reveal key={i} delay={i * 0.07}>
@@ -443,8 +448,7 @@ export default function Careers() {
                   style={{
                     padding:"2.25rem 1.75rem",
                     height:"100%",
-                    borderRight: i%3 !== 2 ? "1px solid rgba(255,255,255,0.06)" : "none",
-                    borderBottom: i < 3 ? "1px solid rgba(255,255,255,0.06)" : "none",
+                    borderRadius: 12,
                     position:"relative", overflow:"hidden",
                   }}
                 >
@@ -466,19 +470,19 @@ export default function Careers() {
                     color:"#7B2FFF",
                     background:"rgba(123,47,255,0.1)",
                     border:"1px solid rgba(123,47,255,0.22)",
-                    padding:"3px 9px", borderRadius:2,
+                    padding:"3px 9px", borderRadius:4,
                     marginBottom:"1.1rem",
                   }}>{p.label}</span>
 
                   <h3 style={{
                     fontSize:"1.05rem", fontWeight:700,
-                    color:"#CCD4EE", marginBottom:"0.65rem",
+                    color:"#1E293B", marginBottom:"0.65rem",
                     letterSpacing:"-0.01em",
                   }}>{p.title}</h3>
 
                   <p style={{
                     fontFamily:"'Inter', sans-serif",
-                    fontSize:"0.83rem", color:"#2E3450", lineHeight:1.78,
+                    fontSize:"0.83rem", color:"#475569", lineHeight:1.78,
                   }}>{p.desc}</p>
 
                   {/* Hover underline */}
@@ -494,13 +498,13 @@ export default function Careers() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             CORE VALUES
-        ════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section style={{
-          background:"rgba(7,9,15,0.98)",
-          borderTop:"1px solid rgba(255,255,255,0.04)",
-          borderBottom:"1px solid rgba(255,255,255,0.04)",
+          background:"#F1F5F9",
+          borderTop:"1px solid #E2E8F0",
+          borderBottom:"1px solid #E2E8F0",
           padding:"5.5rem 1.25rem",
           marginBottom:"6rem",
         }}>
@@ -514,8 +518,8 @@ export default function Careers() {
                 </p>
                 <h2 style={{
                   fontSize:"clamp(1.9rem,4.5vw,2.9rem)",
-                  fontWeight:700, fontStyle:"italic",
-                  letterSpacing:"-0.025em", color:"#DCE4FF",
+                  fontWeight:700, fontStyle:"normal",
+                  letterSpacing:"-0.025em", color:"#0F172A",
                 }}>
                   What we stand for.
                 </h2>
@@ -524,34 +528,32 @@ export default function Careers() {
 
             <div className="grid-4" style={{
               display:"grid", gridTemplateColumns:"repeat(4,1fr)",
-              gap:"1px",
-              border:"1px solid rgba(255,255,255,0.06)",
-              borderRadius:6, overflow:"hidden",
+              gap:"12px",
             }}>
               {values.map((v,i) => (
                 <Reveal key={i} delay={i * 0.08}>
                   <div className="panel" style={{
                     padding:"2rem 1.6rem",
                     height:"100%",
-                    borderRight: i < values.length-1 ? "1px solid rgba(255,255,255,0.06)" : "none",
+                    borderRadius: 12,
                     position:"relative",
                   }}>
                     {/* Left accent bar */}
                     <div style={{
                       position:"absolute", left:0, top:"1.6rem", bottom:"1.6rem",
-                      width:2,
+                      width:3,
                       background:"linear-gradient(180deg, #7B2FFF, #3B82F6)",
                       borderRadius:2,
                     }}/>
                     <div style={{ paddingLeft:"1rem" }}>
                       <div style={{
                         fontSize:"1rem", fontWeight:700,
-                        color:"#B8C0DA", marginBottom:"0.6rem",
+                        color:"#1E293B", marginBottom:"0.6rem",
                         letterSpacing:"-0.01em",
                       }}>{v.label}</div>
                       <p style={{
                         fontFamily:"'Inter', sans-serif",
-                        fontSize:"0.82rem", color:"#2A2E4A", lineHeight:1.78,
+                        fontSize:"0.82rem", color:"#475569", lineHeight:1.78,
                       }}>{v.text}</p>
                     </div>
                   </div>
@@ -561,14 +563,14 @@ export default function Careers() {
           </div>
         </section>
 
-        {/* ════════════════════════════════════════
+        {/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
             CTA
-        ════════════════════════════════════════ */}
+        â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */}
         <section style={{
           textAlign:"center",
           padding:"5rem 1.5rem 6.5rem",
-          borderTop:"1px solid rgba(255,255,255,0.04)",
-          background:"radial-gradient(ellipse at 50% 0%, rgba(123,47,255,0.07), transparent 68%)",
+          borderTop:"1px solid #E2E8F0",
+          background:"linear-gradient(180deg, #F8FAFC 0%, #EEF2F6 100%)",
           position:"relative",
         }}>
           {/* Top accent line */}
@@ -576,7 +578,7 @@ export default function Careers() {
             position:"absolute", top:0, left:"50%",
             transform:"translateX(-50%)",
             width:140, height:1,
-            background:"linear-gradient(90deg, transparent, rgba(123,47,255,0.5), rgba(59,130,246,0.4), transparent)",
+            background:"linear-gradient(90deg, transparent, rgba(123,47,255,0.5), rgba(99,102,241,0.4), transparent)",
           }}/>
 
           <Reveal>
@@ -596,17 +598,17 @@ export default function Careers() {
 
             <h2 style={{
               fontSize:"clamp(2.1rem,5.5vw,3.4rem)",
-              fontWeight:700, fontStyle:"italic",
+              fontWeight:700, fontStyle:"normal",
               letterSpacing:"-0.03em", lineHeight:1.1,
               marginBottom:"1.1rem",
             }}>
-              <span style={{ color:"#D0D8F0", display:"block" }}>Ready to build</span>
+              <span style={{ color:"#0F172A", display:"block" }}>Ready to build</span>
               <span className="shimmer" style={{ display:"block" }}>with us?</span>
             </h2>
 
             <p style={{
               fontFamily:"'Inter', sans-serif",
-              color:"#2A2E4A", fontSize:"0.93rem", lineHeight:1.85,
+              color:"#475569", fontSize:"0.93rem", lineHeight:1.85,
               maxWidth:420, margin:"0 auto 2.5rem",
             }}>
               Send your resume to{" "}
@@ -625,7 +627,7 @@ export default function Careers() {
             <p style={{
               fontFamily:"'Inter', sans-serif",
               marginTop:"2.25rem", fontSize:"0.65rem",
-              color:"#181C2E", letterSpacing:"0.08em", textTransform:"uppercase",
+              color:"#64748B", letterSpacing:"0.08em", textTransform:"uppercase",
             }}>
               Built on Innovation. Powered by Intelligence.
             </p>
@@ -636,3 +638,5 @@ export default function Careers() {
     </div>
   );
 }
+
+

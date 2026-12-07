@@ -40,10 +40,9 @@ export default function CursorFollower() {
       borderColor = "rgba(147, 51, 234, 0.4)";
       boxShadow = "none";
     } else if (isHovering) {
-      scale = 1.8;
-      borderColor = "transparent";
-      boxShadow =
-        "0 0 0 2px rgba(147, 51, 234, 0.9), 0 0 12px rgba(147, 51, 234, 0.7), 0 0 28px rgba(147, 51, 234, 0.4), inset 0 0 12px rgba(139, 92, 246, 0.15)";
+      scale = 0.55; // less than normal size on hover (e.g. company, services)
+      borderColor = "rgba(99, 102, 241, 0.9)";
+      boxShadow = "0 0 6px rgba(99, 102, 241, 0.35)";
       borderStyle = "2px solid";
     }
 
@@ -80,9 +79,8 @@ export default function CursorFollower() {
       opacity = 0.5;
       boxShadow = "none";
     } else if (isHovering) {
-      scale = 1.4;
-      boxShadow =
-        "0 0 10px rgba(147, 51, 234, 1), 0 0 20px rgba(147, 51, 234, 0.6)";
+      scale = 0.7; // less than normal size
+      boxShadow = "0 0 6px rgba(99, 102, 241, 0.6)";
     }
 
     el.style.transform = `translate(${innerPos.current.x - INNER_SIZE / 2}px, ${innerPos.current.y - INNER_SIZE / 2}px) scale(${scale})`;

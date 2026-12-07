@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { FaFacebookF } from "react-icons/fa";
 import emailjs from "@emailjs/browser";
 
-const EMAIL = "contact.gdaisolutions@gmail.com";
+const EMAIL = "contact@gdaisolutions.com";
 const INSTAGRAM = "https://instagram.com/gdaisolutions";
 const YOUTUBE = "https://www.youtube.com/@GDAISOLUTIONS";
 const FACEBOOK = "https://www.facebook.com/share/1D8HmjXK4K/";
@@ -61,8 +61,8 @@ const QUERY_OPTIONS = [
   "General Inquiry",
 ];
 
-const SERIF = "'Times New Roman', Times, Georgia, serif";
-const SANS = "'Inter', 'SF Pro Display', -apple-system, sans-serif";
+const SERIF = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
+const SANS = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -126,34 +126,34 @@ export default function Contact() {
 
   const fieldStyle = (k) => ({
     width: "100%",
-    background: focused[k] ? "rgba(99,102,241,0.06)" : "rgba(255,255,255,0.02)",
-    border: `1px solid ${focused[k] ? "rgba(99,102,241,0.5)" : "rgba(255,255,255,0.07)"}`,
+    background: focused[k] ? "#F8FAFC" : "#FFFFFF",
+    border: `1px solid ${focused[k] ? "#4F46E5" : "#E2E8F0"}`,
     borderRadius: 14,
     padding: isActive(k) ? "26px 16px 10px" : "18px 16px",
-    color: "#e2e8f0",
+    color: "#0F172A",
     fontSize: "14px",
     fontFamily: SANS,
     outline: "none",
     boxSizing: "border-box",
     transition: "all 0.22s ease",
-    boxShadow: focused[k] ? "0 0 0 3px rgba(99,102,241,0.09)" : "none",
+    boxShadow: focused[k] ? "0 0 0 3px rgba(79,70,229,0.12)" : "0 1px 3px rgba(0,0,0,0.03)",
     WebkitAppearance: "none",
     appearance: "none",
   });
 
   const textareaStyle = (k) => ({
     width: "100%",
-    background: focused[k] ? "rgba(99,102,241,0.06)" : "rgba(255,255,255,0.02)",
-    border: `1px solid ${focused[k] ? "rgba(99,102,241,0.5)" : "rgba(255,255,255,0.07)"}`,
+    background: focused[k] ? "#F8FAFC" : "#FFFFFF",
+    border: `1px solid ${focused[k] ? "#4F46E5" : "#E2E8F0"}`,
     borderRadius: 14,
     padding: "16px",
-    color: "#e2e8f0",
+    color: "#0F172A",
     fontSize: "13px",
     fontFamily: SANS,
     outline: "none",
     boxSizing: "border-box",
     transition: "all 0.22s ease",
-    boxShadow: focused[k] ? "0 0 0 3px rgba(99,102,241,0.09)" : "none",
+    boxShadow: focused[k] ? "0 0 0 3px rgba(79,70,229,0.12)" : "0 1px 3px rgba(0,0,0,0.03)",
     resize: "vertical",
     minHeight: "100px",
     fontWeight: 400,
@@ -169,7 +169,7 @@ export default function Contact() {
     fontWeight: isActive(k) ? 700 : 400,
     letterSpacing: isActive(k) ? "0.1em" : 0,
     textTransform: isActive(k) ? "uppercase" : "none",
-    color: focused[k] ? "#818cf8" : isActive(k) ? "#475569" : "#334155",
+    color: focused[k] ? "#4F46E5" : isActive(k) ? "#64748B" : "#94A3B8",
     transition: "all 0.2s cubic-bezier(.4,0,.2,1)",
     pointerEvents: "none",
     fontFamily: SANS,
@@ -245,7 +245,8 @@ export default function Contact() {
       await emailjs.send(
         EMAILJS_SERVICE_ID,
         EMAILJS_TEMPLATE_ID,
-        templateParams
+        templateParams,
+        EMAILJS_PUBLIC_KEY
       );
 
       setSubmitted(true);
@@ -279,9 +280,9 @@ export default function Contact() {
     <div
       style={{
         minHeight: "100vh",
-        background: "linear-gradient(160deg, #07071a 0%, #09091f 50%, #0c0c24 100%)",
+        background: "#F8FAFC",
         fontFamily: SANS,
-        color: "#94a3b8",
+        color: "#64748B",
         overflowX: "hidden",
         position: "relative",
       }}
@@ -289,7 +290,7 @@ export default function Contact() {
       <style>{`
         * { box-sizing: border-box; margin: 0; padding: 0; }
         input::placeholder, textarea::placeholder { color: transparent; }
-        select option { background: #0f1225; color: #e2e8f0; }
+        select option { background: #FFFFFF; color: #0F172A; }
         @keyframes glow-drift {
           0%,100% { transform: translate(0,0) scale(1); opacity: 0.5; }
           50% { transform: translate(18px,-14px) scale(1.05); opacity: 0.7; }
@@ -364,29 +365,29 @@ export default function Contact() {
         .info-chip {
           display: flex; align-items: center; gap: 12px;
           padding: 13px 16px;
-          background: rgba(255,255,255,0.02);
-          border: 1px solid rgba(99,102,241,0.1);
+          background: #F8FAFC;
+          border: 1px solid #E2E8F0;
           border-radius: 14px; text-decoration: none;
-          color: #64748b; font-size: 13px;
+          color: #334155; font-size: 13px;
           transition: all 0.22s ease;
         }
         .info-chip:hover {
-          background: rgba(99,102,241,0.07);
-          border-color: rgba(99,102,241,0.25);
-          color: #a5b4fc; transform: translateX(4px);
+          background: #EEF2FF;
+          border-color: rgba(79,70,229,0.3);
+          color: #4F46E5; transform: translateX(4px);
         }
         .soc-pill {
           display: inline-flex; align-items: center; gap: 7px;
           padding: 8px 14px;
-          background: rgba(255,255,255,0.02);
-          border: 1px solid rgba(99,102,241,0.1);
+          background: #FFFFFF;
+          border: 1px solid #E2E8F0;
           border-radius: 100px; text-decoration: none;
-          color: #475569; font-size: 12px; font-weight: 500;
+          color: #334155; font-size: 12px; font-weight: 500;
           transition: all 0.2s ease;
         }
         .soc-pill:hover {
-          background: rgba(99,102,241,0.08);
-          border-color: rgba(99,102,241,0.28); color: #a5b4fc;
+          background: #EEF2FF;
+          border-color: rgba(79,70,229,0.3); color: #4F46E5;
         }
         .check-anim { animation: checkPop 0.5s cubic-bezier(.34,1.56,.64,1) both; }
        .modal-backdrop {
@@ -396,7 +397,7 @@ export default function Contact() {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.75);
+  background: rgba(15, 23, 42, 0.6);
   backdrop-filter: blur(4px);
   padding: 16px;
   animation: modalFadeIn 0.3s ease both;
@@ -406,12 +407,12 @@ export default function Contact() {
   position: relative;
   width: 100%;
   max-width: 460px;
-  background: #0C1030;
-  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
   border-radius: 20px;
   padding: 40px 32px 36px;
   text-align: center;
-  box-shadow: 0 0 60px rgba(99, 102, 241, 0.15), 0 25px 50px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
   animation: modalSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -435,28 +436,28 @@ export default function Contact() {
 }
 
 .modal-title {
-  font-family: 'Times New Roman', Times, serif;
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 700;
   font-size: 1.4rem;
-  color: #F8FAFC;
+  color: #0F172A;
   margin: 0 0 12px;
   line-height: 1.3;
 }
 
 .modal-description {
-  font-family: 'Times New Roman', Times, serif;
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 400;
   font-size: 0.9rem;
-  color: #94A3B8;
+  color: #64748B;
   line-height: 1.6;
   margin: 0 0 28px;
 }
 
 .modal-btn {
-  font-family: 'Times New Roman', Times, serif;
-  font-style: italic;
+  font-family: var(--font-sans);
+  font-style: normal;
   font-weight: 600;
   font-size: 0.875rem;
   color: #fff;
@@ -496,7 +497,7 @@ export default function Contact() {
       .modal-content {
           background: linear-gradient(135deg, rgba(15,18,37,0.7), rgba(20,24,48,0.7));
           backdrop-filter: blur(8px);
-          border: 1px solid rgba(99,102,241,0.3);
+          border: 1px solid rgba(79,70,229,0.3);
           border-radius: 24px;
           padding: 2.5rem 2rem;
           max-width: 420px;
@@ -516,11 +517,11 @@ export default function Contact() {
           align-items: center;
           justify-content: center;
           font-size: 2rem;
-          box-shadow: 0 8px 32px rgba(99,102,241,0.4);
+          box-shadow: 0 8px 32px rgba(79,70,229,0.4);
         }
         .modal-title {
           font-family: ${SERIF};
-          font-style: italic;
+          font-style: normal;
           font-size: 1.5rem;
           font-weight: 800;
           color: #f1f5f9;
@@ -607,8 +608,8 @@ export default function Contact() {
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              background: "rgba(99,102,241,0.08)",
-              border: "1px solid rgba(99,102,241,0.2)",
+              background: "rgba(79,70,229,0.08)",
+              border: "1px solid rgba(79,70,229,0.2)",
               borderRadius: 100,
               padding: "6px 16px 6px 10px",
               marginBottom: "1.6rem",
@@ -621,7 +622,7 @@ export default function Contact() {
                   height: 8,
                   borderRadius: "50%",
                   background: "linear-gradient(135deg, #4338ca, #7c3aed)",
-                  boxShadow: "0 0 8px rgba(99,102,241,0.6)",
+                  boxShadow: "0 0 8px rgba(79,70,229,0.6)",
                 }}
               />
               <div
@@ -629,23 +630,23 @@ export default function Contact() {
                   position: "absolute",
                   inset: 0,
                   borderRadius: "50%",
-                  border: "2px solid rgba(99,102,241,0.5)",
+                  border: "2px solid rgba(79,70,229,0.5)",
                   animation: "pulse-ring 2.2s ease-out infinite",
                 }}
               />
             </div>
-            <span style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#818cf8" }}>Get In Touch</span>
+            <span style={{ fontSize: "10.5px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#818CF8" }}>Get In Touch</span>
           </div>
 
           <h1
             style={{
               fontFamily: SERIF,
-              fontStyle: "italic",
+              fontStyle: "normal",
               fontWeight: 800,
               fontSize: "clamp(2.2rem, 6vw, 3.6rem)",
               lineHeight: 1.12,
               letterSpacing: "-0.01em",
-              color: "#f1f5f9",
+              color: "#1E293B",
               marginBottom: "1rem",
             }}
           >
@@ -665,15 +666,15 @@ export default function Contact() {
           <p
             style={{
               fontFamily: SERIF,
-              fontStyle: "italic",
+              fontStyle: "normal",
               fontSize: "clamp(0.95rem, 2.5vw, 1.1rem)",
-              color: "#475569",
+              color: "#64748B",
               lineHeight: 1.75,
               maxWidth: 480,
               margin: "0 auto",
             }}
           >
-            Whether you're automating your first workflow or engineering a full enterprise platform — we're ready to partner with you.
+            Whether you're automating your first workflow or engineering a full enterprise platform â€” we're ready to partner with you.
           </p>
         </div>
 
@@ -682,8 +683,8 @@ export default function Contact() {
           {/* Left */}
           <div className="c-left" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
 
-            <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(99,102,241,0.1)", borderRadius: 20, padding: "1.5rem", animation: "fadeUp 0.55s 0.1s ease both" }}>
-              <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#334155", marginBottom: "1rem" }}>Direct Contact</p>
+            <div style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 20, padding: "1.5rem", boxShadow: "0 4px 16px rgba(0,0,0,0.03)", animation: "fadeUp 0.55s 0.1s ease both" }}>
+              <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#4F46E5", marginBottom: "1rem" }}>Direct Contact</p>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
                 {[
                   {
@@ -691,7 +692,7 @@ export default function Contact() {
                     label: "WhatsApp / Phone",
                     value: "+91 8767 981 515",
                     icon: (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#818cf8">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="#818CF8">
                         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.136.566 4.135 1.54 5.868L0 24l6.323-1.508A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.891 0-3.658-.497-5.188-1.367l-.371-.22-3.754.895.949-3.657-.242-.378A9.967 9.967 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
                       </svg>
                     ),
@@ -701,7 +702,7 @@ export default function Contact() {
                     label: "Email",
                     value: EMAIL,
                     icon: (
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#818cf8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#818CF8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <rect x="2" y="4" width="20" height="16" rx="2" />
                         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                       </svg>
@@ -714,8 +715,8 @@ export default function Contact() {
                         width: 32,
                         height: 32,
                         borderRadius: 9,
-                        background: "rgba(99,102,241,0.08)",
-                        border: "1px solid rgba(99,102,241,0.15)",
+                        background: "rgba(79,70,229,0.08)",
+                        border: "1px solid rgba(79,70,229,0.15)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -726,15 +727,15 @@ export default function Contact() {
                     </span>
                     <div>
                       <div style={{ fontSize: "10px", textTransform: "uppercase", letterSpacing: "0.08em", color: "#334155", marginBottom: 2 }}>{item.label}</div>
-                      <div style={{ fontSize: "12.5px", color: "#94a3b8", fontWeight: 500, wordBreak: "break-all" }}>{item.value}</div>
+                      <div style={{ fontSize: "12.5px", color: "#64748B", fontWeight: 500, wordBreak: "break-all" }}>{item.value}</div>
                     </div>
                   </a>
                 ))}
               </div>
             </div>
 
-            <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(99,102,241,0.1)", borderRadius: 20, padding: "1.5rem", animation: "fadeUp 0.55s 0.18s ease both" }}>
-              <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#334155", marginBottom: "1rem" }}>Follow Us</p>
+            <div style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 20, padding: "1.5rem", boxShadow: "0 4px 16px rgba(0,0,0,0.03)", animation: "fadeUp 0.55s 0.18s ease both" }}>
+              <p style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: "#4F46E5", marginBottom: "1rem" }}>Follow Us</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {[
                   {
@@ -779,27 +780,27 @@ export default function Contact() {
               </div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: 14, background: "linear-gradient(135deg, rgba(67,56,202,0.08), rgba(124,58,237,0.06))", border: "1px solid rgba(99,102,241,0.14)", borderRadius: 16, padding: "1.1rem 1.4rem", animation: "fadeUp 0.55s 0.25s ease both" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 14, background: "linear-gradient(135deg, rgba(67,56,202,0.06), rgba(124,58,237,0.04))", border: "1px solid rgba(79,70,229,0.18)", borderRadius: 16, padding: "1.1rem 1.4rem", animation: "fadeUp 0.55s 0.25s ease both" }}>
               <div style={{ fontSize: "1.3rem", flexShrink: 0 }}>⚡</div>
               <div>
-                <div style={{ fontSize: "13px", fontWeight: 700, color: "#c7d2fe", marginBottom: 2 }}>Fast Response</div>
-                <div style={{ fontSize: "11.5px", color: "#334155" }}>We reply within 24 hours on all working days.</div>
+                <div style={{ fontSize: "13px", fontWeight: 700, color: "#4338CA", marginBottom: 2 }}>Fast Response</div>
+                <div style={{ fontSize: "11.5px", color: "#64748B" }}>We reply within 24 hours on all working days.</div>
               </div>
             </div>
           </div>
 
           {/* Right — Form */}
-          <div style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(99,102,241,0.1)", borderRadius: 24, padding: "2rem 1.75rem", animation: "fadeUp 0.55s 0.12s ease both" }}>
+          <div style={{ background: "#FFFFFF", border: "1px solid #E2E8F0", borderRadius: 24, padding: "2rem 1.75rem", boxShadow: "0 4px 20px rgba(0,0,0,0.04)", animation: "fadeUp 0.55s 0.12s ease both" }}>
             <>
               <div style={{ marginBottom: "1.6rem" }}>
-                <h2 style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: "1.25rem", fontWeight: 800, color: "#e2e8f0", marginBottom: "0.3rem" }}>Send us a message</h2>
-                <p style={{ fontSize: "12px", color: "#334155" }}>Your inquiry is delivered directly to our team · Typical response within one business day.</p>
+                <h2 style={{ fontFamily: SERIF, fontStyle: "normal", fontSize: "1.25rem", fontWeight: 800, color: "#0F172A", marginBottom: "0.3rem" }}>Send us a message</h2>
+                <p style={{ fontSize: "12px", color: "#64748B" }}>Your inquiry is delivered directly to our team · Typical response within one business day.</p>
               </div>
 
               {/* Role Selection - Mandatory */}
               <div className="c-field-wrap">
-                <label style={{ position: "absolute", left: 16, top: 9, fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: focused.role ? "#818cf8" : "#475569", fontFamily: SANS, pointerEvents: "none", zIndex: 2, transition: "color 0.2s" }}>
-                  Who are you? <span style={{ color: "#818cf8" }}>*</span>
+                <label style={{ position: "absolute", left: 16, top: 9, fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: focused.role ? "#818CF8" : "#475569", fontFamily: SANS, pointerEvents: "none", zIndex: 2, transition: "color 0.2s" }}>
+                  Who are you? <span style={{ color: "#818CF8" }}>*</span>
                 </label>
                 <select
                   value={form.role}
@@ -809,11 +810,11 @@ export default function Contact() {
                   }}
                   onFocus={foc("role")}
                   onBlur={blur("role")}
-                  style={{ ...fieldStyle("role"), padding: "26px 40px 10px 16px", color: form.role ? "#e2e8f0" : "#334155", cursor: "pointer" }}
+                  style={{ ...fieldStyle("role"), padding: "26px 40px 10px 16px", color: form.role ? "#0F172A" : "#94A3B8", cursor: "pointer" }}
                   aria-label="Who are you"
                   disabled={isLoading}
                 >
-                  <option value="">Select who you are…</option>
+                  <option value="">Select who you areâ€¦</option>
                   {ROLE_OPTIONS.map((o) => (
                     <option key={o} value={o}>
                       {o}
@@ -831,7 +832,7 @@ export default function Contact() {
               {form.role === "Other" && (
                 <div className="dynamic-field" style={{ marginBottom: "1rem" }}>
                   <label style={textareaLabelStyle("roleOther")}>
-                    Please tell us who you are and how we can help <span style={{ color: "#818cf8" }}>*</span>
+                    Please tell us who you are and how we can help <span style={{ color: "#818CF8" }}>*</span>
                   </label>
                   <textarea
                     value={form.roleOther}
@@ -849,8 +850,8 @@ export default function Contact() {
               {/* Category Dropdown (Student/Business/Partnership) */}
               {showCategoryDropdown && (
                 <div className="dynamic-field c-field-wrap">
-                  <label style={{ position: "absolute", left: 16, top: 9, fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: focused.category ? "#818cf8" : "#475569", fontFamily: SANS, pointerEvents: "none", zIndex: 2, transition: "color 0.2s" }}>
-                    {getCategoryLabel()} <span style={{ color: "#818cf8" }}>*</span>
+                  <label style={{ position: "absolute", left: 16, top: 9, fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: focused.category ? "#818CF8" : "#475569", fontFamily: SANS, pointerEvents: "none", zIndex: 2, transition: "color 0.2s" }}>
+                    {getCategoryLabel()} <span style={{ color: "#818CF8" }}>*</span>
                   </label>
                   <select
                     value={form.category}
@@ -861,7 +862,7 @@ export default function Contact() {
                     aria-label={getCategoryLabel()}
                     disabled={isLoading}
                   >
-                    <option value="">Select an option…</option>
+                    <option value="">Select an optionâ€¦</option>
                     {categoryOptions.map((o) => (
                       <option key={o} value={o}>
                         {o}
@@ -880,7 +881,7 @@ export default function Contact() {
               {form.category === "Other" && (
                 <div className="dynamic-field" style={{ marginBottom: "1rem" }}>
                   <label style={textareaLabelStyle("categoryOther")}>
-                    Please specify your requirement <span style={{ color: "#818cf8" }}>*</span>
+                    Please specify your requirement <span style={{ color: "#818CF8" }}>*</span>
                   </label>
                   <textarea
                     value={form.categoryOther}
@@ -904,7 +905,7 @@ export default function Contact() {
                   <div key={key} className="c-field-wrap">
                     <label style={labelStyle(key)}>
                       {label}
-                      {req && <span style={{ color: "#818cf8", marginLeft: 2 }}>*</span>}
+                      {req && <span style={{ color: "#818CF8", marginLeft: 2 }}>*</span>}
                     </label>
                     <input
                       type={type}
@@ -984,7 +985,7 @@ export default function Contact() {
       {submitted && (
         <div className="modal-backdrop" onClick={() => resetForm()}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-icon check-anim">✓</div>
+            <div className="modal-icon check-anim">âœ“</div>
             <h2 className="modal-title">Inquiry Submitted Successfully</h2>
             <p className="modal-description">
               Thank you for reaching out to GD AI Solutions.
@@ -1002,7 +1003,7 @@ export default function Contact() {
       {submitted && (
         <div className="modal-backdrop" onClick={() => resetForm()}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="modal-icon check-anim">✓</div>
+            <div className="modal-icon check-anim">âœ“</div>
             <h2 className="modal-title">Inquiry Submitted Successfully</h2>
             <p className="modal-description">
               Thank you for reaching out to GD AI Solutions.
@@ -1018,3 +1019,5 @@ export default function Contact() {
     </div>
   );
 }
+
+

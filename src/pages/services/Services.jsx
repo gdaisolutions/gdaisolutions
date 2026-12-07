@@ -1,378 +1,354 @@
+﻿import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Sparkles, CheckCircle2, Zap } from "lucide-react";
-import { SERVICES } from "../../data/servicesData";
+import {
+  Code2,
+  Brain,
+  Cpu,
+  Megaphone,
+  Cloud,
+  Sparkles,
+  ArrowRight,
+  CheckCircle2,
+  PhoneCall,
+  Mail,
+  ChevronRight,
+  Video,
+} from "lucide-react";
+import servicesBanner from "../../assets/services-banner.jpg";
 
-const TNR = "'Times New Roman', Times, serif";
+const FONT = "'Figtree', 'Inter', system-ui, -apple-system, sans-serif";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
-  show: (i = 0) => ({
-    opacity: 1, y: 0,
-    transition: { delay: i * 0.07, duration: 0.62, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
-const STATS = [
-  { value: "120+", label: "Enterprise Clients" },
-  { value: "98%",  label: "Client Retention" },
-  { value: "60%",  label: "Avg. Cost Reduction" },
-  { value: "3x",   label: "Faster Time-to-Market" },
+const SERVICES_DATA = [
+  {
+    id: "custom-software",
+    title: "Custom Software Development",
+    icon: Code2,
+    color: "#4F46E5",
+    badgeBg: "rgba(79, 70, 229, 0.08)",
+    items: [
+      "Web Application Development",
+      "Mobile App Development",
+      "UI/UX Design",
+      "API Development & Integration",
+      "Software Maintenance & Support",
+      "IT Consulting & Digital Transformation",
+    ],
+  },
+  {
+    id: "ai-services",
+    title: "AI Services",
+    icon: Brain,
+    color: "#7C3AED",
+    badgeBg: "rgba(124, 58, 237, 0.08)",
+    items: [
+      "AI-Powered Business Automation",
+      "Machine Learning Solutions",
+      "Generative AI Applications",
+      "AI Chatbots & Virtual Assistants",
+      "Predictive Analytics",
+      "Natural Language Processing (NLP)",
+      "Computer Vision Solutions",
+      "AI Integration for Existing Systems",
+    ],
+  },
+  {
+    id: "iot-services",
+    title: "IoT Services",
+    icon: Cpu,
+    color: "#2563EB",
+    badgeBg: "rgba(37, 99, 235, 0.08)",
+    items: [
+      "IoT Device Development",
+      "IoT Integration & Deployment",
+      "IoT Platform Development",
+      "Real-Time Monitoring Solutions",
+      "Smart Automation Solutions",
+      "Industrial IoT (IIoT) Solutions",
+      "IoT Data Analytics",
+      "IoT Security Solutions",
+    ],
+  },
+  {
+    id: "digital-marketing",
+    title: "Digital Marketing",
+    icon: Megaphone,
+    color: "#9333EA",
+    badgeBg: "rgba(147, 51, 234, 0.08)",
+    items: [
+      "Search Engine Optimization (SEO)",
+      "Social Media Marketing (SMM)",
+      "Meta Ads (Facebook & Instagram Ads)",
+      "Google Ads & PPC Campaigns",
+      "Content Marketing",
+      "Email Marketing",
+      "Brand Strategy & Promotion",
+      "Social Media Management",
+      "Influencer & Video Marketing",
+      "Online Reputation Management (ORM)",
+      "Performance Marketing & Lead Generation",
+      "Organic Social Media Growth",
+    ],
+  },
+  {
+    id: "cloud-services",
+    title: "Cloud Services",
+    icon: Cloud,
+    color: "#0284C7",
+    badgeBg: "rgba(2, 132, 199, 0.08)",
+    items: [
+      "Cloud Migration Services",
+      "Cloud Infrastructure Setup",
+      "DevOps & CI/CD Automation",
+      "Server Management & Monitoring",
+      "Cloud Security Solutions",
+      "Kubernetes & Containerization",
+      "Backup & Disaster Recovery",
+      "SaaS Deployment & Optimization",
+    ],
+  },
+  {
+    id: "video-editing",
+    title: "Video Editing Services",
+    icon: Video,
+    color: "#8B5CF6",
+    badgeBg: "rgba(139, 92, 246, 0.08)",
+    items: [
+      "Professional Video Editing",
+      "Corporate & Promotional Videos",
+      "Social Media Reels & Shorts",
+      "Motion Graphics & Animation",
+      "Color Correction & Grading",
+      "Audio Editing & Enhancement",
+      "Subtitles & Captioning",
+      "YouTube Video Editing",
+    ],
+  },
 ];
 
-/* ── Ambient orbs ── */
-function Orbs() {
-  return (
-    <div style={{ position:"absolute", inset:0, overflow:"hidden", pointerEvents:"none" }}>
-      <div style={{ position:"absolute", top:"-12%", left:"20%", width:580, height:580, borderRadius:"50%", background:"radial-gradient(circle,rgba(99,102,241,0.09) 0%,transparent 65%)", filter:"blur(1px)" }} />
-      <div style={{ position:"absolute", top:"45%", right:"-8%", width:480, height:480, borderRadius:"50%", background:"radial-gradient(circle,rgba(139,92,246,0.07) 0%,transparent 65%)" }} />
-      <div style={{ position:"absolute", bottom:"0", left:"-5%", width:380, height:380, borderRadius:"50%", background:"radial-gradient(circle,rgba(59,130,246,0.05) 0%,transparent 65%)" }} />
-      {/* grid */}
-      <div style={{ position:"absolute", inset:0, backgroundImage:"linear-gradient(rgba(99,102,241,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(99,102,241,0.022) 1px,transparent 1px)", backgroundSize:"64px 64px" }} />
-    </div>
-  );
-}
-
-/* ── Stat card ── */
-function StatCard({ value, label, index }) {
-  return (
-    <motion.div variants={fadeUp} custom={index} initial="hidden" whileInView="show" viewport={{ once:true }}
-      style={{
-        display:"flex", flexDirection:"column", alignItems:"center", textAlign:"center",
-        padding:"1.25rem 1rem", borderRadius:16,
-        background:"rgba(255,255,255,0.025)", border:"1px solid rgba(255,255,255,0.06)",
-      }}>
-      <span style={{
-        fontFamily: TNR, fontStyle:"italic", fontWeight:400,
-        fontSize:"clamp(1.7rem,4vw,2.5rem)", lineHeight:1.1, marginBottom:"0.4rem",
-        background:"linear-gradient(135deg,#F1F5F9 0%,#6366F1 100%)",
-        WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", backgroundClip:"text",
-      }}>{value}</span>
-      <span style={{
-        fontFamily:TNR, fontStyle:"italic",
-        fontSize:"0.65rem", letterSpacing:"0.18em", textTransform:"uppercase", color:"#475569",
-      }}>{label}</span>
-    </motion.div>
-  );
-}
-
-/* ── Service card (image-led, premium) ── */
-function ServiceCard({ service, index }) {
-  const SvcIcon = service.icon;
-  return (
-    <motion.div
-      variants={fadeUp} custom={index} initial="hidden" whileInView="show" viewport={{ once:true, margin:"-40px" }}
-      whileHover={{ y:-6 }}
-      transition={{ type:"spring", stiffness:300, damping:22 }}
-      className="group svc-card"
-      style={{
-        position:"relative", display:"flex", flexDirection:"column", borderRadius:22, overflow:"hidden",
-        background:"linear-gradient(160deg,rgba(255,255,255,0.038) 0%,rgba(255,255,255,0.01) 100%)",
-        border:"1px solid rgba(255,255,255,0.08)", backdropFilter:"blur(14px)",
-        boxShadow:"0 8px 30px rgba(0,0,0,0.35)",
-      }}>
-
-      {/* Hover ring */}
-      <div className="absolute inset-0 rounded-[22px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{ boxShadow:`inset 0 0 0 1px ${service.color}45`, zIndex:2 }} />
-
-      {/* ── Image banner ── */}
-      <div className="svc-img-wrap" style={{ position:"relative", width:"100%", overflow:"hidden" }}>
-        <motion.img
-          src={service.image}
-          alt={service.title}
-          loading="lazy"
-          className="svc-img"
-          style={{
-            width:"100%", height:"100%", objectFit:"cover", display:"block",
-            transition:"transform 0.6s cubic-bezier(0.22,1,0.36,1)",
-          }}
-        />
-        {/* Bottom fade into card body */}
-        <div style={{
-          position:"absolute", inset:0,
-          background:`linear-gradient(180deg, ${service.color}10 0%, transparent 35%, rgba(5,8,22,0.55) 78%, #0b0e1c 100%)`,
-        }} />
-        {/* Index badge */}
-        <span style={{
-          position:"absolute", top:14, right:14,
-          fontFamily:TNR, fontStyle:"italic", fontSize:"0.68rem", letterSpacing:"0.12em",
-          padding:"4px 10px", borderRadius:8, color:"#F1F5F9",
-          background:"rgba(5,8,22,0.45)", border:"1px solid rgba(255,255,255,0.18)",
-          backdropFilter:"blur(6px)",
-        }}>0{index + 1}</span>
-
-        {/* Floating icon badge straddling the image/body seam */}
-        <motion.div
-          className="svc-icon-badge"
-          style={{
-            position:"absolute", left:20, bottom:-22,
-            width:50, height:50, borderRadius:15,
-            display:"flex", alignItems:"center", justifyContent:"center",
-            background:`linear-gradient(150deg, ${service.color}30, ${service.color}12)`,
-            border:`1px solid ${service.color}55`,
-            backdropFilter:"blur(10px)",
-            boxShadow:`0 8px 24px ${service.color}35`,
-          }}
-          whileHover={{ scale:1.08, rotate:-4 }}
-          transition={{ type:"spring", stiffness:400, damping:20 }}
-        >
-          <SvcIcon size={22} style={{ color: service.color }} />
-        </motion.div>
-      </div>
-
-      {/* ── Body ── */}
-      <div style={{ position:"relative", zIndex:1, padding:"2.1rem 1.5rem 1.5rem", display:"flex", flexDirection:"column", gap:"1.05rem", height:"100%" }}>
-
-        {/* Title + desc */}
-        <div>
-          <h2 style={{
-            fontFamily:TNR, fontStyle:"italic", fontWeight:400,
-            fontSize:"clamp(1.1rem,2.2vw,1.28rem)", color:"#F1F5F9",
-            lineHeight:1.25, marginBottom:"0.6rem",
-          }}>{service.title}</h2>
-          <p style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"0.85rem", lineHeight:1.75, color:"#475569" }}>
-            {service.description}
-          </p>
-        </div>
-
-        {/* Business value */}
-        <div style={{ display:"flex", alignItems:"flex-start", gap:10, padding:"0.75rem 1rem", borderRadius:12, background:"rgba(52,211,153,0.05)", border:"1px solid rgba(52,211,153,0.12)" }}>
-          <CheckCircle2 size={13} style={{ color:"#34D399", marginTop:2, flexShrink:0 }} />
-          <p style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"0.78rem", lineHeight:1.65, color:"#34D399" }}>
-            {service.businessValue}
-          </p>
-        </div>
-
-        {/* Feature pills */}
-        <div style={{ display:"flex", flexWrap:"wrap", gap:6 }}>
-          {service.features.slice(0,4).map((feat) => (
-            <span key={feat.name} style={{
-              fontFamily:TNR, fontStyle:"italic",
-              fontSize:"0.72rem", padding:"4px 10px", borderRadius:100,
-              background:`${service.color}0d`, border:`1px solid ${service.color}1a`, color:"#64748B",
-            }}>{feat.name}</span>
-          ))}
-          {service.features.length > 4 && (
-            <span style={{
-              fontFamily:TNR, fontStyle:"italic",
-              fontSize:"0.72rem", padding:"4px 10px", borderRadius:100,
-              background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.08)", color:"#334155",
-            }}>+{service.features.length-4} more</span>
-          )}
-        </div>
-
-        {/* CTA */}
-        <div style={{ marginTop:"auto", paddingTop:"0.5rem" }}>
-          <Link to={service.route} style={{ textDecoration:"none" }}>
-            <motion.div
-              style={{ display:"flex", alignItems:"center", justifyContent:"space-between", padding:"0.75rem 1rem", borderRadius:12, background:`${service.color}0e`, border:`1px solid ${service.color}1e`, cursor:"pointer" }}
-              whileHover={{ background:`${service.color}18`, x:2 }} transition={{ duration:0.15 }}>
-              <span style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"0.85rem", color:service.color }}>Learn More</span>
-              <motion.div style={{ width:28, height:28, borderRadius:8, display:"flex", alignItems:"center", justifyContent:"center", background:`${service.color}15` }}
-                whileHover={{ scale:1.1, rotate:12 }} transition={{ type:"spring", stiffness:400 }}>
-                <ArrowUpRight size={13} style={{ color:service.color }} />
-              </motion.div>
-            </motion.div>
-          </Link>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ── MAIN ── */
 export default function Services() {
+  const [hoveredIdx, setHoveredIdx] = useState(null);
+
   return (
-    <div style={{
-      minHeight:"100vh", position:"relative",
-      background:"linear-gradient(160deg,#050816 0%,#080b1a 40%,#060912 100%)",
-      fontFamily: TNR,
-    }}>
-      <style>{`
-        * { box-sizing:border-box; }
-        .group:hover .group-hover\\:opacity-100 { opacity:1; }
-        .group .group-hover\\:opacity-100 { opacity:0; }
-        .transition-opacity { transition:opacity 0.3s ease; }
+    <div
+      style={{
+        minHeight: "100vh",
+        background: "#F8FAFC",
+        color: "#0F172A",
+        fontFamily: FONT,
+      }}
+    >
+      {/* Background soft gradient mesh */}
+      <div
+        className="pointer-events-none fixed inset-0 z-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 45% at 50% -5%, rgba(124,58,237,0.06) 0%, transparent 60%), radial-gradient(circle at 90% 25%, rgba(37,99,235,0.04) 0%, transparent 50%), #F8FAFC",
+        }}
+      />
 
-        .svc-card:hover .svc-img { transform: scale(1.08); }
-
-        /* Image banner — mobile first, gets taller on larger screens */
-        .svc-img-wrap { height: 180px; }
-        @media(min-width:480px){ .svc-img-wrap { height: 200px; } }
-        @media(min-width:1024px){ .svc-img-wrap { height: 190px; } }
-
-        /* Mobile-first utilities */
-        @media(max-width:639px){
-          .stats-grid  { grid-template-columns:1fr 1fr !important; gap:0.6rem !important; }
-          .svc-grid    { grid-template-columns:1fr !important; }
-          .hero-cta    { flex-direction:column !important; align-items:stretch !important; }
-          .hero-cta a, .hero-cta button { width:100% !important; justify-content:center !important; }
-          .cta-box     { padding:2rem 1.25rem !important; }
-        }
-        @media(min-width:640px) and (max-width:1023px){
-          .svc-grid { grid-template-columns:1fr 1fr !important; }
-          .stats-grid{ grid-template-columns:repeat(4,1fr) !important; }
-        }
-        @media(min-width:1024px){
-          .svc-grid { grid-template-columns:repeat(3,1fr) !important; }
-          .stats-grid{ grid-template-columns:repeat(4,1fr) !important; }
-        }
-      `}</style>
-
-      <Orbs />
-
-      {/* ── HERO ── */}
-      <section style={{ position:"relative", paddingTop:"clamp(5rem,12vw,9rem)", paddingBottom:"clamp(3rem,6vw,5rem)", paddingLeft:"1.25rem", paddingRight:"1.25rem", textAlign:"center" }}>
-
-        {/* Eyebrow */}
-        <motion.div initial={{ opacity:0, y:-10 }} animate={{ opacity:1, y:0 }} transition={{ duration:0.5 }}
-          style={{
-            display:"inline-flex", alignItems:"center", gap:8,
-            padding:"6px 16px", borderRadius:100, marginBottom:"1.5rem",
-            background:"rgba(99,102,241,0.09)", border:"1px solid rgba(99,102,241,0.22)",
-          }}>
-          <Zap size={11} color="#6366F1" />
-          <span style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"0.65rem", letterSpacing:"0.18em", textTransform:"uppercase", color:"#6366F1" }}>
-            Enterprise Technology Services
-          </span>
-        </motion.div>
-
-        {/* H1 */}
-        <motion.h1 initial={{ opacity:0, y:24 }} animate={{ opacity:1, y:0 }}
-          transition={{ delay:0.1, duration:0.65, ease:[0.22,1,0.36,1] }}
-          style={{
-            fontFamily:TNR, fontStyle:"italic", fontWeight:400,
-            fontSize:"clamp(2.2rem,6.5vw,4.2rem)", lineHeight:1.07,
-            letterSpacing:"-0.025em", maxWidth:740, margin:"0 auto 1.1rem",
-            background:"linear-gradient(135deg,#F1F5F9 0%,#94A3B8 70%)",
-            WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", backgroundClip:"text",
-          }}>
-          Technology Services Designed
-          <br />
-          <span style={{
-            background:"linear-gradient(135deg,#6366F1 0%,#A855F7 100%)",
-            WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", backgroundClip:"text",
-          }}>For Modern Businesses</span>
-        </motion.h1>
-
-        {/* Sub */}
-        <motion.p initial={{ opacity:0, y:18 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.2, duration:0.55 }}
-          style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"clamp(0.9rem,2vw,1rem)", lineHeight:1.85, color:"#64748B", maxWidth:500, margin:"0 auto 2.5rem" }}>
-          We help organisations adopt AI, automation and scalable digital systems that accelerate growth and innovation — built to last, engineered to perform.
-        </motion.p>
-
-        {/* CTA row */}
-        <motion.div initial={{ opacity:0, y:14 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.3 }}
-          className="hero-cta"
-          style={{ display:"flex", alignItems:"center", justifyContent:"center", gap:12, marginBottom:"3.5rem", flexWrap:"wrap" }}>
-          <Link to="/contact" style={{ textDecoration:"none" }}>
-            <motion.button
-              whileHover={{ scale:1.04, y:-2 }} whileTap={{ scale:0.97 }}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-36 pb-24">
+        {/* â”€â”€ TOP HERO / BANNER SECTION â”€â”€ */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-16 sm:mb-20">
+          <div className="lg:col-span-7">
+            <div
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase mb-5"
               style={{
-                display:"inline-flex", alignItems:"center", gap:8,
-                padding:"0.85rem 1.75rem", borderRadius:14,
-                background:"linear-gradient(130deg,#6366F1 0%,#8B5CF6 60%,#A855F7 100%)",
-                border:"none", color:"#fff", cursor:"pointer",
-                fontFamily:TNR, fontStyle:"italic", fontSize:"0.9rem", letterSpacing:"0.04em",
-                boxShadow:"0 8px 32px rgba(99,102,241,0.4)",
-              }}>
-              <Sparkles size={14} />
-              Talk to an Expert
-            </motion.button>
-          </Link>
-          <motion.a href="#services-grid" whileHover={{ scale:1.03, y:-2 }}
-            style={{
-              display:"inline-flex", alignItems:"center", gap:8,
-              padding:"0.85rem 1.75rem", borderRadius:14, textDecoration:"none",
-              background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.1)",
-              color:"#94A3B8", fontFamily:TNR, fontStyle:"italic", fontSize:"0.9rem", letterSpacing:"0.04em",
-            }}>
-            Explore Services
-            <ArrowUpRight size={13} />
-          </motion.a>
-        </motion.div>
+                background: "rgba(124, 58, 237, 0.08)",
+                border: "1px solid rgba(124, 58, 237, 0.2)",
+                color: "#7C3AED",
+              }}
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              Technology & AI Solutions
+            </div>
 
-        {/* Stats */}
-        <div className="stats-grid" style={{ display:"grid", gap:"0.75rem", maxWidth:860, margin:"0 auto" }}>
-          {STATS.map((s,i) => <StatCard key={s.label} {...s} index={i} />)}
+            <h1
+              className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.6rem] font-extrabold tracking-tight mb-5"
+              style={{
+                fontFamily: FONT,
+                color: "#0A1124",
+                lineHeight: 1.22,
+                textTransform: "uppercase",
+                letterSpacing: "-0.015em",
+              }}
+            >
+              End-to-End Technology Solutions For Your Business Growth
+            </h1>
+
+            <p
+              className="text-sm sm:text-base leading-relaxed font-medium uppercase tracking-wide"
+              style={{
+                color: "#4D5874",
+                maxWidth: "650px",
+                lineHeight: 1.7,
+              }}
+            >
+              We deliver a wide range of AI-powered, digital, and software solutions designed to help startups, SMEs, and enterprises innovate, automate, and scale with confidence.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5 flex justify-center">
+            <div
+              className="relative w-full max-w-md rounded-3xl overflow-hidden p-2.5 transition-all duration-300 hover:shadow-xl"
+              style={{
+                background: "linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%)",
+                border: "1px solid rgba(124, 58, 237, 0.18)",
+                boxShadow: "0 16px 36px -10px rgba(67, 56, 202, 0.12)",
+              }}
+            >
+              <img
+                src={servicesBanner}
+                alt="AI, Cloud, and Software Ecosystem"
+                className="w-full h-auto rounded-2xl object-cover"
+                style={{ display: "block" }}
+              />
+            </div>
+          </div>
         </div>
-      </section>
 
-      {/* Divider */}
-      <div style={{ maxWidth:1100, margin:"0 auto", padding:"0 1.25rem" }}>
-        <div style={{ height:1, background:"linear-gradient(90deg,transparent 0%,rgba(99,102,241,0.28) 30%,rgba(99,102,241,0.28) 70%,transparent 100%)" }} />
+        {/* â”€â”€ 5 SERVICE COLUMNS / CARDS GRID â”€â”€ */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+          {SERVICES_DATA.map((service, index) => {
+            const Icon = service.icon;
+            const isHovered = hoveredIdx === index;
+
+            return (
+              <motion.div
+                key={service.id}
+                onMouseEnter={() => setHoveredIdx(index)}
+                onMouseLeave={() => setHoveredIdx(null)}
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300"
+                style={{
+                  background: "#FFFFFF",
+                  border: isHovered
+                    ? `1px solid ${service.color}55`
+                    : "1px solid #E2E8F0",
+                  boxShadow: isHovered
+                    ? `0 18px 36px -10px ${service.color}25, 0 4px 12px rgba(15,23,42,0.04)`
+                    : "0 4px 18px -2px rgba(15,23,42,0.05)",
+                }}
+              >
+                <div>
+                  {/* Icon Container */}
+                  <div className="flex justify-center mb-5">
+                    <div
+                      className="w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-300"
+                      style={{
+                        background: service.badgeBg,
+                        border: `1.5px solid ${service.color}35`,
+                        boxShadow: `0 4px 14px -2px ${service.color}20`,
+                      }}
+                    >
+                      <Icon className="w-7 h-7" style={{ color: service.color }} />
+                    </div>
+                  </div>
+
+                  {/* Service Title */}
+                  <h3
+                    className="text-center font-extrabold text-base sm:text-lg mb-3 tracking-tight"
+                    style={{
+                      color: "#0A1124",
+                      lineHeight: 1.3,
+                      minHeight: "2.8rem",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {service.title}
+                  </h3>
+
+                  {/* Decorative divider line */}
+                  <div className="flex justify-center mb-6">
+                    <div
+                      className="h-1 rounded-full transition-all duration-300"
+                      style={{
+                        width: isHovered ? "42px" : "28px",
+                        background: `linear-gradient(90deg, ${service.color}, #A855F7)`,
+                      }}
+                    />
+                  </div>
+
+                  {/* Bullet list */}
+                  <ul className="space-y-3 mb-8">
+                    {service.items.map((item, itemIdx) => (
+                      <li
+                        key={itemIdx}
+                        className="flex items-start gap-2.5 text-[0.8rem] font-semibold tracking-wide uppercase"
+                        style={{
+                          color: "#334155",
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        <span
+                          className="w-1.5 h-1.5 rounded-full flex-shrink-0 mt-1.5"
+                          style={{
+                            background: service.color,
+                            boxShadow: `0 0 6px ${service.color}60`,
+                          }}
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Inquire CTA Button */}
+                <Link
+                  to={`/contact?service=${encodeURIComponent(service.title)}`}
+                  className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 group no-underline"
+                  style={{
+                    background: isHovered
+                      ? `linear-gradient(135deg, ${service.color} 0%, #1E1B4B 100%)`
+                      : "#0F172A",
+                    boxShadow: isHovered
+                      ? `0 6px 18px ${service.color}40`
+                      : "0 2px 8px rgba(15,23,42,0.15)",
+                  }}
+                >
+                  <span>Inquire Now</span>
+                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </motion.div>
+            );
+          })}
+        </div>
+
+        {/* â”€â”€ BOTTOM CTA STRIP â”€â”€ */}
+        <div
+          className="mt-16 sm:mt-20 rounded-3xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6"
+          style={{
+            background: "linear-gradient(135deg, #0F172A 0%, #1E1B4B 60%, #312E81 100%)",
+            boxShadow: "0 20px 40px -15px rgba(15,23,42,0.3)",
+          }}
+        >
+          <div>
+            <div className="inline-flex items-center gap-2 text-indigo-300 text-xs font-bold uppercase tracking-wider mb-2">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              Tailored Engineering & Delivery
+            </div>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
+              Ready to accelerate your technology roadmap?
+            </h3>
+            <p className="text-slate-300 text-sm max-w-xl">
+              Talk directly with our solution architects to design, build, and deploy high-impact software, AI, and cloud architectures.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4 flex-shrink-0">
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-sm font-bold text-slate-900 bg-white hover:bg-slate-100 transition-all shadow-lg hover:-translate-y-0.5"
+            >
+              <span>Get in Touch</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
       </div>
-
-      {/* ── SERVICES GRID ── */}
-      <section id="services-grid" style={{ position:"relative", maxWidth:1100, margin:"0 auto", padding:"clamp(3rem,6vw,5rem) 1.25rem clamp(4rem,8vw,8rem)" }}>
-
-        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once:true }}
-          style={{ marginBottom:"clamp(2rem,4vw,3.5rem)", textAlign:"center" }}>
-          <p style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"0.62rem", letterSpacing:"0.22em", textTransform:"uppercase", color:"#6366F1", marginBottom:"0.75rem" }}>
-            What We Offer
-          </p>
-          <h2 style={{
-            fontFamily:TNR, fontStyle:"italic", fontWeight:400,
-            fontSize:"clamp(1.6rem,3.5vw,2.6rem)", lineHeight:1.12,
-            background:"linear-gradient(135deg,#F1F5F9 0%,#94A3B8 100%)",
-            WebkitBackgroundClip:"text", WebkitTextFillColor:"transparent", backgroundClip:"text",
-          }}>Our Core Services</h2>
-        </motion.div>
-
-        <div className="svc-grid" style={{ display:"grid", gap:"1.4rem" }}>
-          {SERVICES.map((svc,i) => <ServiceCard key={svc.slug} service={svc} index={i} />)}
-        </div>
-      </section>
-
-      {/* ── BOTTOM CTA ── */}
-      <section style={{ position:"relative", maxWidth:980, margin:"0 auto", padding:"0 1.25rem clamp(4rem,8vw,8rem)" }}>
-        <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once:true }}
-          className="cta-box"
-          style={{
-            position:"relative", borderRadius:24,
-            padding:"clamp(2.5rem,5vw,4rem) clamp(1.5rem,4vw,4rem)",
-            textAlign:"center", overflow:"hidden",
-            background:"linear-gradient(160deg,rgba(99,102,241,0.09) 0%,rgba(139,92,246,0.06) 100%)",
-            border:"1px solid rgba(99,102,241,0.16)",
-          }}>
-
-          {/* Grid */}
-          <div style={{ position:"absolute", inset:0, pointerEvents:"none", backgroundImage:"linear-gradient(#6366F1 1px,transparent 1px),linear-gradient(90deg,#6366F1 1px,transparent 1px)", backgroundSize:"44px 44px", opacity:0.025 }} />
-          {/* Glow */}
-          <div style={{ position:"absolute", top:"-30%", left:"50%", transform:"translateX(-50%)", width:320, height:320, borderRadius:"50%", background:"#6366F1", opacity:0.08, filter:"blur(60px)", pointerEvents:"none" }} />
-
-          <p style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"0.62rem", letterSpacing:"0.22em", textTransform:"uppercase", color:"#6366F1", marginBottom:"1rem", position:"relative", zIndex:1 }}>
-            Ready to scale?
-          </p>
-          <h2 style={{
-            fontFamily:TNR, fontStyle:"italic", fontWeight:400,
-            fontSize:"clamp(1.7rem,4vw,2.8rem)", lineHeight:1.1, marginBottom:"1rem",
-            color:"#F1F5F9", position:"relative", zIndex:1,
-          }}>
-            Start Your Digital
-            <span style={{ color:"#818CF8" }}> Transformation</span>
-          </h2>
-          <p style={{ fontFamily:TNR, fontStyle:"italic", fontSize:"0.9rem", lineHeight:1.85, color:"#64748B", maxWidth:420, margin:"0 auto 2rem", position:"relative", zIndex:1 }}>
-            Our experts will assess your needs, propose the right technology stack, and deliver results that matter to your bottom line.
-          </p>
-          <Link to="/contact" style={{ textDecoration:"none", position:"relative", zIndex:1 }}>
-            <motion.button
-              whileHover={{ scale:1.04, y:-2 }} whileTap={{ scale:0.97 }}
-              style={{
-                display:"inline-flex", alignItems:"center", gap:8,
-                padding:"0.9rem 2rem", borderRadius:14, border:"none", cursor:"pointer",
-                background:"linear-gradient(130deg,#6366F1 0%,#8B5CF6 60%,#A855F7 100%)",
-                color:"#fff", fontFamily:TNR, fontStyle:"italic", fontSize:"0.9rem", letterSpacing:"0.05em",
-                boxShadow:"0 8px 36px rgba(99,102,241,0.45)",
-              }}>
-              <Sparkles size={14} />
-              Book a Free Strategy Call
-              <ArrowUpRight size={14} />
-            </motion.button>
-          </Link>
-        </motion.div>
-      </section>
     </div>
   );
 }
